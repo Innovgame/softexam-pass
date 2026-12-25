@@ -1,0 +1,14 @@
+.gc-card {
+  border-radius: var(--rk-radius-lg);
+  overflow: hidden;
+}
+
+.gc-solid {
+  background: var(--rk-bg-card);
+  border: 1px solid var(--rk-border-hairline);
+  box-shadow: var(--rk-card-shadow);
+}
+
+.gc-pad {
+  padding: 26rpx;
+}

@@ -1,0 +1,181 @@
+.tabbar-wrap {
+  position: fixed;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: calc(28rpx + env(safe-area-inset-bottom));
+  z-index: 500;
+  pointer-events: auto;
+}
+
+.tabbar-pill {
+  height: 116rpx;
+  border-radius: 9999rpx;
+  padding: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6rpx;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 16rpx 56rpx rgba(15, 23, 42, 0.12), inset 0 2rpx 1rpx rgba(255, 255, 255, 0.96);
+}
+
+.theme-dark .tabbar-pill {
+  background: rgba(40, 40, 44, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24rpx 68rpx rgba(0, 0, 0, 0.65), inset 0 2rpx 1rpx rgba(255, 255, 255, 0.26);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tabbar-pill {
+    background: #FFFFFF;
+    border-color: rgba(17, 17, 20, 0.14);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .theme-dark .tabbar-pill {
+    background: #262629;
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+}
+
+.tabbar-item {
+  flex: 1;
+  height: 100%;
+  border-radius: 9999rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  color: #52525B;
+  position: relative;
+}
+
+.theme-dark .tabbar-item {
+  color: #AEAEB2;
+}
+
+.tabbar-item.active {
+  background: rgba(0, 122, 255, 0.13);
+  color: #007AFF;
+}
+
+.theme-dark .tabbar-item.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #0A84FF;
+}
+
+.tabbar-text {
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tab-badge {
+  position: absolute;
+  top: 6rpx;
+  right: 26rpx;
+  min-width: 30rpx;
+  height: 30rpx;
+  padding: 0 8rpx;
+  border-radius: 9999rpx;
+  background: #FA114F;
+  color: #FFFFFF;
+  font-size: 18rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Custom crisp geometric vector icons */
+.tab-ico {
+  width: 40rpx;
+  height: 40rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ico-ring-o {
+  position: absolute;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  border: 3.5rpx solid currentColor;
+}
+
+.ico-ring-m {
+  position: absolute;
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  border: 3rpx solid currentColor;
+  opacity: 0.85;
+}
+
+.ico-ring-i {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tab-ico-grid {
+  width: 34rpx;
+  height: 34rpx;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-content: space-between;
+}
+
+.ico-grid-cell {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 4rpx;
+  border: 3.2rpx solid currentColor;
+}
+
+.tab-ico-monitor {
+  flex-direction: column;
+  gap: 3rpx;
+}
+
+.ico-mon-screen {
+  width: 36rpx;
+  height: 24rpx;
+  border-radius: 6rpx;
+  border: 3.5rpx solid currentColor;
+}
+
+.ico-mon-stand {
+  width: 18rpx;
+  height: 4rpx;
+  border-radius: 4rpx;
+  background: currentColor;
+}
+
+.tab-ico-user {
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.ico-user-head {
+  width: 15rpx;
+  height: 15rpx;
+  border-radius: 50%;
+  border: 3.5rpx solid currentColor;
+}
+
+.ico-user-body {
+  width: 28rpx;
+  height: 13rpx;
+  border-radius: 14rpx 14rpx 4rpx 4rpx;
+  border: 3.5rpx solid currentColor;
+  border-bottom: none;
+}

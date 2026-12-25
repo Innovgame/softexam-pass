@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/summary/index",
+    "pages/topics/index",
+    "pages/exam/index",
+    "pages/profile/index",
+    "pages/quiz/index",
+    "pages/vocab/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundTextStyle": "dark",
+    "backgroundColor": "#F2F2F7",
+    "backgroundColorTop": "#F2F2F7",
+    "backgroundColorBottom": "#F2F2F7",
+    "navigationBarTitleText": "软考通关",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#52525B",
+    "selectedColor": "#007AFF",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/summary/index",
+        "text": "摘要"
+      },
+      {
+        "pagePath": "pages/topics/index",
+        "text": "考点"
+      },
+      {
+        "pagePath": "pages/exam/index",
+        "text": "机考"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "darkmode": true,
+  "themeLocation": "theme.json"
+}

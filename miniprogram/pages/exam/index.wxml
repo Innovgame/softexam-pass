@@ -1,0 +1,151 @@
+<view class="rk-page {{theme === 'dark' ? 'theme-dark' : ''}} {{fontSize === 'lg' ? 'font-lg' : ''}}">
+  <nav-bar title="全真机考" theme="{{theme}}" />
+
+  <view class="rk-scroll-body">
+    <view class="ios-header-row">
+      <view>
+        <view class="ios-date-sub">题序 + 选项双乱序 · 上下午 240m 连考</view>
+        <view class="ios-large-title">全真机考</view>
+      </view>
+      <view class="btn-soft" bindtap="startNewMock">新开一套</view>
+    </view>
+
+    <!-- Breakpoint Resume Card (shown whenever local mock_session exists) -->
+    <view wx:if="{{mockSession}}" class="today-card mock-hero">
+      <view class="today-top">
+        <view class="today-kicker">断点续考 · 本地自动存档</view>
+        <view class="today-title">{{mockSession.title || '全真 75 题上午综合模考'}}</view>
+        <view class="today-desc tnum">
+          已作答 {{mockSession.answeredCount}} / {{mockSession.totalQuestions}} 题 · 剩余 {{resumeRemainText}} · 退出零丢进度
+        </view>
+      </view>
+      <view class="today-glass-foot">
+        <view class="resume-actions">
+          <view class="resume-discard" bindtap="discardMockSession">放弃重来</view>
+          <view class="today-cta mock-cta" bindtap="resumeMock">继续作答 →</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Start Fresh 75Q Full Mock Hero Card (when no active session) -->
+    <view wx:else class="today-card mock-hero">
+      <view class="today-top">
+        <view class="today-kicker">全真机考仿真 · 75 题 / 及格线 45 分</view>
+        <view class="today-title">软设上午综合知识全真模考</view>
+        <view class="today-desc tnum">
+          设定上午 {{amMinutes}} 分钟 · 选项实时乱序防背 ABCD · 自动断点存档与标疑隐性风险追踪
+        </view>
+      </view>
+      <view class="today-glass-foot">
+        <text class="today-foot-txt">支持草稿板演算与实时题卡跳转</text>
+        <view class="today-cta mock-cta" bindtap="startNewMock">立即开考</view>
+      </view>
+    </view>
+
+    <!-- 240-Minute Combined Exam Time Allocation Slider -->
+    <view class="health-card">
+      <view class="hc-row-hd">
+        <text class="hc-title-blue">240 分钟连考时间分配</text>
+        <text class="badge {{pmBonus >= 0 ? 'badge-ok' : 'badge-t1'}} tnum">
+          下午剩余 {{pmMinutes}}m{{pmBonus > 0 ? (' (挣回+' + pmBonus + 'm)') : ''}}
+        </text>
+      </view>
+
+      <view class="slider-row">
+        <text class="slider-lbl tnum">上午 {{amMinutes}}m</text>
+        <slider
+          class="time-slider"
+          min="90"
+          max="150"
+          step="5"
+          value="{{amMinutes}}"
+          activeColor="#007AFF"
+          block-size="22"
+          bindchanging="onSliderChange"
+          bindchange="onSliderChange"
+        />
+        <text class="slider-lbl tnum">下午 {{pmMinutes}}m</text>
+      </view>
+
+      <view class="time-bar tnum">
+        <view class="time-am" style="width: {{amPct}}%;">上午 {{amMinutes}}m</view>
+        <view wx:if="{{bonusPct > 0}}" class="time-bonus" style="width: {{bonusPct}}%;">+{{pmBonus}}m</view>
+        <view class="time-pm" style="width: {{pmBasePct}}%;">下午 {{pmDisplayBase}}m</view>
+      </view>
+
+      <view class="time-ticks tnum">
+        <text>0m</text>
+        <text>90m 最短交卷</text>
+        <text>120m 标准线</text>
+        <text>150m 上限</text>
+        <text>240m</text>
+      </view>
+
+      <view class="exam-rule-tip">
+        机考规则：上午最早开考 90 分钟后可交卷，省下时间直接顺延至下午案例分析；若上午超 120 分钟（最多 150 分钟）将压缩下午作答时间。
+      </view>
+    </view>
+
+    <!-- Diagnostic Report & Hidden Risk Recovery -->
+    <view class="health-card">
+      <view class="hc-row-hd">
+        <text class="sec-title">模考诊断报告</text>
+        <text class="badge {{latestReport.passed ? 'badge-ok' : 'badge-must'}} tnum">
+          {{latestReport.passed ? '已过 45 分线' : '未达 45 分线'}}
+        </text>
+      </view>
+
+      <view class="diag-score-banner {{latestReport.passed ? 'pass-bg' : 'fail-bg'}}">
+        <view>
+          <text class="diag-sub">{{latestReport.dateStr}} · 全真乱序模考</text>
+          <view class="diag-score-val tnum">
+            <text>{{latestReport.score}}</text>
+            <text class="diag-score-max"> / 75 分 ({{latestReport.score >= 45 ? ('+' + (latestReport.score - 45)) : (latestReport.score - 45)}})</text>
+          </view>
+        </view>
+        <view class="diag-right">
+          <text class="badge badge-t2 tnum">上午 {{latestReport.amMinutesUsed}}m</text>
+          <text class="diag-bonus tnum">下午顺延 +{{latestReport.pmBonusMinutes}}m</text>
+        </view>
+      </view>
+
+      <!-- Chapter Breakdown Bars -->
+      <view class="breakdown-list">
+        <view class="breakdown-hd">分章得分 / 失分拆解</view>
+        <view wx:for="{{latestReport.chapterBreakdown}}" wx:key="chapterId" class="loss-row">
+          <text class="loss-name">{{item.chapterId}}.{{item.name}}</text>
+          <view class="loss-track">
+            <view
+              class="loss-fill {{item.accuracy >= 75 ? 'fill-ok' : (item.accuracy >= 50 ? 'fill-warn' : 'fill-danger')}}"
+              style="width: {{item.accuracy}}%;"
+            ></view>
+          </view>
+          <text class="loss-val tnum">{{item.accuracy}}%</text>
+        </view>
+      </view>
+
+      <!-- Hidden Risk (Flagged yet Guessed Right) One-Tap Recovery -->
+      <view class="risk-box">
+        <view class="risk-text">
+          <text class="risk-strong">隐性风险预警：</text>
+          当前检测到 <text class="risk-strong tnum">{{hiddenRiskCount}}</text> 道「标疑但蒙对」真题，极易在正式考场丢分，建议一键回收专项强化！
+        </view>
+        <view class="btn-ios btn-full" bindtap="startHiddenRiskRecovery">
+          一键回收隐性风险专项刷题 ({{hiddenRiskCount}}题) →
+        </view>
+      </view>
+    </view>
+
+    <!-- Chapter 15 Computer English Quick Entry -->
+    <view class="health-card vocab-entry-card" hover-class="ios-row-hover" bindtap="goVocabPage">
+      <view class="vocab-entry-left">
+        <view class="sq-ico" style="background: linear-gradient(145deg, #AF52DE, #7E22CE);">EN</view>
+        <view>
+          <view class="topic-name">第 15 章 · 专业英语 503 词闪卡 + 考场 SOP</view>
+          <view class="topic-meta">3 条答题要领 + 3 步完形填空提速流程，4 分钟稳拿 5 分</view>
+        </view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+</view>

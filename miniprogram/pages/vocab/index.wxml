@@ -1,0 +1,89 @@
+<view class="rk-page {{theme === 'dark' ? 'theme-dark' : ''}} {{fontSize === 'lg' ? 'font-lg' : ''}}">
+  <nav-bar showBack="{{true}}" title="第15章 · 专业英语闪卡" theme="{{theme}}" />
+
+  <view class="rk-subpage-body">
+    <!-- Mastery Header Card -->
+    <view class="health-card">
+      <view class="vocab-hd-row">
+        <view>
+          <text class="vocab-title">计算机专业英语 · 固定 5 分</text>
+          <view class="topic-meta tnum">已熟记 {{masteredCount}} / {{totalCount}} 词（{{masteryPct}}%）</view>
+        </view>
+        <text class="badge badge-purple tnum">{{currentIndex + 1}} / {{filteredCards.length}}</text>
+      </view>
+      <view class="mastery-bar">
+        <view class="mastery-fill vocab-fill" style="width: {{masteryPct}}%;"></view>
+      </view>
+    </view>
+
+    <!-- Category Filter Pills -->
+    <scroll-view class="cat-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="cat-row">
+        <view
+          wx:for="{{categories}}"
+          wx:key="*this"
+          class="cat-chip {{activeCategory === item ? 'active' : ''}}"
+          data-cat="{{item}}"
+          bindtap="onSelectCategory"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+
+    <!-- Interactive Flip Flashcard -->
+    <view wx:if="{{currentCard}}" class="flashcard-stage" bindtap="onFlipCard">
+      <view class="flashcard-face {{flipped ? 'is-flipped' : ''}}">
+        <view class="fc-top-row">
+          <text class="badge badge-purple">{{currentCard.category}}</text>
+          <text class="badge {{currentStatus === 'easy' ? 'badge-ok' : (currentStatus === 'hard' ? 'badge-must' : 'badge-know')}}">
+            {{currentStatus === 'easy' ? '已熟记' : (currentStatus === 'hard' ? '待复习' : '未标记')}}
+          </text>
+        </view>
+
+        <view class="fc-center">
+          <text class="fc-en" user-select="true">{{currentCard.en}}</text>
+          <block wx:if="{{flipped}}">
+            <text class="fc-zh">{{currentCard.zh}}</text>
+            <text wx:if="{{currentCard.example}}" class="fc-ex">{{currentCard.example}}</text>
+          </block>
+          <text wx:else class="fc-tap-hint">点击卡片翻转查看中文含义与考场例句</text>
+        </view>
+
+        <view class="fc-foot-hint">
+          {{flipped ? '请选择下方熟悉度标记并进入下一词' : '先尝试在脑中回忆中文释义'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- Rating Buttons -->
+    <view class="rate-row">
+      <view class="rate-btn rate-hard" data-rate="hard" bindtap="onRateCard">待复习</view>
+      <view class="rate-btn rate-mid" data-rate="mid" bindtap="onRateCard">模糊</view>
+      <view class="rate-btn rate-easy" data-rate="easy" bindtap="onRateCard">已熟记</view>
+    </view>
+
+    <!-- Collapsible 3 Exam SOP Tips & 3 Reading Steps -->
+    <view class="health-card">
+      <view class="sop-hd" bindtap="onToggleSop">
+        <view>
+          <text class="sec-title">考场专业英语 5 分 SOP 指南</text>
+          <view class="topic-meta">3 条答题要领 + 3 步完形填空提速流程</view>
+        </view>
+        <text class="sec-more">{{sopExpanded ? '收起 ⌃' : '展开 ⌄'}}</text>
+      </view>
+
+      <view wx:if="{{sopExpanded}}" class="sop-body">
+        <view class="sop-group-title">3 条核心考场要领</view>
+        <view wx:for="{{sopTips}}" wx:key="*this" class="sop-item">
+          <text class="sop-idx tnum">{{index + 1}}</text>
+          <text class="sop-txt">{{item}}</text>
+        </view>
+
+        <view class="sop-group-title">3 步高效做题流程</view>
+        <view wx:for="{{sopSteps}}" wx:key="*this" class="sop-item">
+          <text class="sop-idx sop-idx-step tnum">{{index + 1}}</text>
+          <text class="sop-txt">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

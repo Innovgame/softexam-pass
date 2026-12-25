@@ -1,0 +1,86 @@
+<view class="hm-wrap">
+  <view class="hm-head">
+    <view class="hm-head-left">
+      <text class="hm-summary tnum">{{modeLabel}}活跃 {{heatmap.activeDays || 0}} 天</text>
+      <view class="btn-soft hm-share-btn" bindtap="onTapShare">晒战报</view>
+    </view>
+    <view class="hm-year-pills">
+      <view
+        wx:for="{{yearTabs}}"
+        wx:key="key"
+        class="hm-yr {{yearMode === item.key ? 'active' : ''}}"
+        data-mode="{{item.key}}"
+        bindtap="onSwitchYear"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="hm-outer">
+    <view class="hm-days">
+      <text class="hm-day-lbl">一</text>
+      <text class="hm-day-lbl"></text>
+      <text class="hm-day-lbl">三</text>
+      <text class="hm-day-lbl"></text>
+      <text class="hm-day-lbl">五</text>
+      <text class="hm-day-lbl"></text>
+      <text class="hm-day-lbl">日</text>
+    </view>
+
+    <scroll-view
+      class="hm-scroll"
+      scroll-x="true"
+      scroll-left="{{scrollLeft}}"
+      scroll-with-animation="{{false}}"
+      enhanced="true"
+      show-scrollbar="false"
+    >
+      <view class="hm-columns" style="width: {{totalGridWidthPx}}px;">
+        <view
+          wx:for="{{heatmap.weeks}}"
+          wx:key="weekIndex"
+          class="hm-week-col"
+        >
+          <text class="hm-month-lbl">{{item.monthLabel}}</text>
+          <view class="hm-week-cells">
+            <view
+              wx:for="{{item.cells}}"
+              wx:for-item="cell"
+              wx:key="date"
+              class="hm-cell {{cell.inRange ? ('lv' + cell.level) : 'out-range'}} {{cell.isMock ? 'mock-day' : ''}} {{selectedDate === cell.date ? 'selected' : ''}}"
+              data-date="{{cell.date}}"
+              data-inrange="{{cell.inRange}}"
+              bindtap="onTapCell"
+            ></view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="hm-foot">
+    <view class="hm-foot-hint">
+      <text>← 左右滑动查全年 · </text>
+      <view class="hm-mock-dot"></view>
+      <text>模考金框日 ({{heatmap.mockDaysCount || 0}})</text>
+    </view>
+    <view class="hm-legend">
+      <text>少</text>
+      <view class="hm-leg-box lv0"></view>
+      <view class="hm-leg-box lv1"></view>
+      <view class="hm-leg-box lv2"></view>
+      <view class="hm-leg-box lv3"></view>
+      <view class="hm-leg-box lv4"></view>
+      <text>多</text>
+    </view>
+  </view>
+
+  <view class="hm-detail" wx:if="{{selectedCell}}">
+    <view class="hm-detail-left">
+      <text class="hm-detail-title tnum">{{detailTitle}}</text>
+      <text class="hm-detail-sub tnum">{{detailSub}}</text>
+    </view>
+    <view class="badge tnum {{selectedCell.isMock ? 'badge-t1' : (selectedCell.solved > 0 ? 'badge-ok' : 'badge-know')}}">
+      {{detailTag}}
+    </view>
+  </view>
+</view>

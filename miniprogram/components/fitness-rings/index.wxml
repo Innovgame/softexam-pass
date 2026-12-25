@@ -1,0 +1,12 @@
+<view class="rings-wrap" style="width: {{size}}px; height: {{size}}px;">
+  <canvas
+    type="2d"
+    id="fitnessRingsCanvas"
+    class="rings-canvas"
+    style="width: {{size}}px; height: {{size}}px;"
+  ></canvas>
+  <view class="rings-center">
+    <text class="rings-score tnum">{{scoreText}}</text>
+    <text class="rings-sub">{{subText}}</text>
+  </view>
+</view>

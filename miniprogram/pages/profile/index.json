@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/index",
+    "heatmap-365": "/components/heatmap-365/index"
+  }
+}

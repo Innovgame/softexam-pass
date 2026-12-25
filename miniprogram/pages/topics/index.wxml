@@ -1,0 +1,258 @@
+<view class="rk-page {{theme === 'dark' ? 'theme-dark' : ''}} {{fontSize === 'lg' ? 'font-lg' : ''}}">
+  <nav-bar title="知识考点" theme="{{theme}}" />
+
+  <view class="rk-scroll-body">
+    <view class="ios-header-row">
+      <view>
+        <view class="ios-date-sub">一搜三得 · 锁定 1→15 黄金通关序</view>
+        <view class="ios-large-title">知识考点</view>
+      </view>
+      <view class="badge badge-ok">15章全覆盖</view>
+    </view>
+
+    <!-- Liquid Glass Unified Search Pill (1 of <=3 glass layers on screen) -->
+    <view class="search-pill lg-surface">
+      <view class="search-ico"></view>
+      <input
+        class="search-input"
+        placeholder="搜教材原话 · 必背口诀 · 历年真题"
+        placeholder-class="search-placeholder"
+        value="{{searchQuery}}"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onRunSearch"
+      />
+      <view wx:if="{{searchQuery}}" class="search-clear" bindtap="onClearSearch">×</view>
+      <view class="btn-soft search-go-btn" bindtap="onRunSearch">搜索</view>
+    </view>
+
+    <!-- Quick Search Chips -->
+    <scroll-view class="chip-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="chip-row">
+        <view
+          wx:for="{{hotKeywords}}"
+          wx:key="*this"
+          class="chip"
+          data-kw="{{item}}"
+          bindtap="onTapHotKeyword"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+
+    <!-- Sort Filter Chips (View-only filter; never mutates 1..15 chapter IDs) -->
+    <view class="chip-row">
+      <view
+        wx:for="{{sortOptions}}"
+        wx:key="key"
+        class="chip {{sortMode === item.key ? 'active' : ''}}"
+        data-mode="{{item.key}}"
+        bindtap="onChangeSort"
+      >{{item.label}}</view>
+    </view>
+
+    <!-- 1->15 Chapter Accordion List -->
+    <view class="chapter-list">
+      <view wx:for="{{chapters}}" wx:key="chapterId" class="chapter-card">
+        <view
+          class="chapter-hd"
+          data-id="{{item.chapterId}}"
+          bindtap="onToggleChapter"
+        >
+          <view class="sq-ico" style="background: {{item.grad}};">{{item.chapterId}}</view>
+          <view class="chapter-main">
+            <view class="chapter-title-row">
+              <text class="chapter-title">{{item.chapterId}}. {{item.name}}</text>
+              <text class="badge badge-t1 tnum">{{item.scoreLabel}}</text>
+            </view>
+            <view class="chapter-meta-row">
+              <text class="topic-meta">阶段{{item.stageNo}} · {{item.stageName}} · {{item.questionCount}}{{item.chapterId === 15 ? '词' : '题'}}</text>
+              <text class="chapter-mastery-num tnum" style="color: {{item.masteryColor}};">掌握 {{item.mastery}}%</text>
+            </view>
+            <view class="mastery-bar">
+              <view class="mastery-fill" style="width: {{item.mastery}}%; background: {{item.masteryColor}};"></view>
+            </view>
+          </view>
+          <text class="expand-arrow">{{expandedMap[item.chapterId] ? '⌄' : '›'}}</text>
+        </view>
+
+        <!-- Expanded Micro-Topics & Actions -->
+        <view wx:if="{{expandedMap[item.chapterId]}}" class="chapter-body">
+          <view class="chapter-tools">
+            <view
+              class="btn-ghost"
+              data-id="{{item.chapterId}}"
+              bindtap="openMindmapSheet"
+            >思维导图预览</view>
+            <view
+              wx:if="{{item.chapterId === 15}}"
+              class="btn-ios"
+              bindtap="goVocabPage"
+            >进入 503 词闪卡 + SOP →</view>
+            <view
+              wx:else
+              class="btn-ios"
+              data-id="{{item.chapterId}}"
+              bindtap="startChapterQuiz"
+            >本章微冲刺 →</view>
+          </view>
+
+          <view class="topic-list">
+            <view
+              wx:for="{{item.topics}}"
+              wx:for-item="tp"
+              wx:key="name"
+              class="topic-item"
+            >
+              <view class="topic-item-top">
+                <view class="topic-item-left">
+                  <text class="badge {{tp.importance === '必背' ? 'badge-must' : 'badge-know'}}">{{tp.importance}}</text>
+                  <text class="topic-name">{{tp.name}}</text>
+                </view>
+                <text class="topic-meta tnum">{{tp.questionCount}}题</text>
+              </view>
+
+              <view class="grp-pills">
+                <text
+                  wx:for="{{tp.groupPills}}"
+                  wx:for-item="gp"
+                  wx:key="label"
+                  class="grp-pill {{gp.status}}"
+                >{{gp.label}}</text>
+              </view>
+
+              <view class="topic-item-actions">
+                <view
+                  class="btn-ghost"
+                  data-title="{{tp.name}}"
+                  data-sheet="{{tp.cheatSheet}}"
+                  data-chapter="{{item.chapterId}}"
+                  bindtap="openCheatSheet"
+                >1屏速记口诀</view>
+                <view
+                  wx:if="{{item.chapterId === 15}}"
+                  class="btn-soft"
+                  bindtap="goVocabPage"
+                >刷词卡</view>
+                <view
+                  wx:else
+                  class="btn-soft"
+                  data-chapter="{{item.chapterId}}"
+                  data-topic="{{tp.name}}"
+                  bindtap="startTopicQuiz"
+                >刷此考点</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Unified Search ('一搜三得') Result Sheet -->
+  <view class="sheet-mask" wx:if="{{showSearchSheet}}" bindtap="closeSheets">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sec-hd">
+        <text class="sec-title">一搜三得：「{{searchResult.query}}」</text>
+        <text class="sec-more" bindtap="closeSheets">完成</text>
+      </view>
+      <view class="search-src-row">
+        <text class="badge {{searchResult.source === 'online' ? 'badge-ok' : 'badge-t2'}}">
+          {{searchResult.source === 'online' ? '服务端混合检索 (pgvector+RRF)' : '离线本地极速检索'}}
+        </text>
+      </view>
+
+      <scroll-view class="sheet-scroll" scroll-y="true">
+        <view wx:if="{{searching}}" class="empty-hint">正在检索教材、口诀与历年真题…</view>
+        <block wx:else>
+          <!-- Bucket 1: Textbook Chunks -->
+          <view class="bucket-title">① 官方教材与笔记切片 ({{searchResult.textbook_chunks.length}})</view>
+          <view wx:if="{{searchResult.textbook_chunks.length === 0}}" class="empty-mini">暂无匹配教材切片</view>
+          <view
+            wx:for="{{searchResult.textbook_chunks}}"
+            wx:key="chunk_uid"
+            class="search-cite-card"
+          >
+            <view class="search-cite-hd">
+              <text>{{item.book_title}} · {{item.section_path}}</text>
+              <text wx:if="{{item.page_no}}" class="badge badge-t2 tnum">P{{item.page_no}}</text>
+            </view>
+            <text class="search-cite-body">{{item.snippet}}</text>
+          </view>
+
+          <!-- Bucket 2: Topics & Cheat Sheets -->
+          <view class="bucket-title">② 必背考点与速记口诀 ({{searchResult.topics.length}})</view>
+          <view wx:if="{{searchResult.topics.length === 0}}" class="empty-mini">暂无匹配必背口诀</view>
+          <view
+            wx:for="{{searchResult.topics}}"
+            wx:key="topic_id"
+            class="search-topic-card"
+            data-chapter="{{item.chapter_id}}"
+            data-topic="{{item.name}}"
+            bindtap="startTopicQuiz"
+          >
+            <view class="topic-item-left">
+              <text class="badge {{item.importance === '必背' ? 'badge-must' : 'badge-know'}}">{{item.importance}}</text>
+              <text class="topic-name">{{item.chapter_id}}.{{item.chapter_name}} · {{item.name}}</text>
+            </view>
+            <text class="topic-meta">{{item.cheat_sheet_excerpt}}</text>
+          </view>
+
+          <!-- Bucket 3: Related Past Exam Questions -->
+          <view class="bucket-title">③ 关联历年真题 ({{searchResult.questions.length}})</view>
+          <view wx:if="{{searchResult.questions.length === 0}}" class="empty-mini">暂无匹配真题，试试“三级模式”或“CMM”</view>
+          <view
+            wx:for="{{searchResult.questions}}"
+            wx:key="uid"
+            class="search-q-card"
+            data-uid="{{item.uid}}"
+            bindtap="openSingleQuestion"
+          >
+            <view class="search-q-left">
+              <view class="topic-name">{{item.topic_name}} <text wx:if="{{item.is_multi_blank}}" class="badge badge-purple">连选</text></view>
+              <view class="topic-meta">{{item.exam_session || '历年真题'}} · {{item.shared_stem_excerpt}}</view>
+            </view>
+            <view class="btn-ios">刷题</view>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 1-Screen Cheat Sheet Modal -->
+  <view class="sheet-mask" wx:if="{{showCheatModal}}" bindtap="closeSheets">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sec-hd">
+        <text class="sec-title">1 屏速记口诀 · {{activeCheat.title}}</text>
+        <text class="sec-more" bindtap="closeSheets">完成</text>
+      </view>
+      <view class="cheat-box">
+        <text class="cheat-text" user-select="true">{{activeCheat.text}}</text>
+      </view>
+      <view class="btn-ios btn-full" data-chapter="{{activeCheat.chapterId}}" bindtap="startChapterQuiz">趁热打铁 · 刷同考点真题 →</view>
+    </view>
+  </view>
+
+  <!-- Mindmap Preview Sheet -->
+  <view class="sheet-mask" wx:if="{{showMindmapModal}}" bindtap="closeSheets">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sec-hd">
+        <text class="sec-title">{{activeMindmap.title}} · 思维导图</text>
+        <text class="sec-more" bindtap="closeSheets">完成</text>
+      </view>
+      <view class="mindmap-preview-card">
+        <view class="mindmap-root">{{activeMindmap.title}}</view>
+        <view class="mindmap-branches">
+          <view wx:for="{{activeMindmap.topics}}" wx:key="name" class="mindmap-node">
+            <text class="badge {{item.importance === '必背' ? 'badge-must' : 'badge-know'}}">{{item.importance}}</text>
+            <text class="mindmap-node-txt">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="topic-meta">已接入高清去水印 WebP 导图结构，联网热更新后支持 wx.previewImage 双指缩放原图。</view>
+      <view class="btn-ios btn-full" data-id="{{activeMindmap.chapterId}}" bindtap="startChapterQuiz">开始本章刷题 →</view>
+    </view>
+  </view>
+</view>

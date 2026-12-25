@@ -1,0 +1,31 @@
+<view class="nav-shell {{theme === 'dark' ? 'theme-dark' : ''}}" style="height: {{navTotalHeight}}px;">
+  <view
+    class="nav-fixed"
+    style="padding-top: {{statusBarHeight}}px; height: {{navTotalHeight}}px; padding-right: {{capsuleRightClearance}}px;"
+  >
+    <view class="nav-inner" style="height: {{navContentHeight}}px;">
+      <!-- Back button for subpages -->
+      <view wx:if="{{showBack}}" class="nav-back lg-surface" bindtap="onTapBack">
+        <view class="nav-back-arrow"></view>
+      </view>
+
+      <!-- Normal / Sprint segmented control (Summary Tab) -->
+      <view wx:if="{{showModeSwitch}}" class="nav-seg lg-surface">
+        <view
+          class="nav-seg-btn {{studyMode === 'normal' ? 'active' : ''}}"
+          data-mode="normal"
+          bindtap="onSelectMode"
+        >1→15 路线</view>
+        <view
+          class="nav-seg-btn {{studyMode === 'sprint' ? 'sprint-on' : ''}}"
+          data-mode="sprint"
+          bindtap="onSelectMode"
+        >14天冲刺</view>
+      </view>
+
+      <!-- Plain title or slot -->
+      <view wx:if="{{title}}" class="nav-title">{{title}}</view>
+      <slot></slot>
+    </view>
+  </view>
+</view>

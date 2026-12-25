@@ -1,0 +1,29 @@
+<view class="scratch-overlay" wx:if="{{open}}" catchtouchmove="noop">
+  <canvas
+    type="2d"
+    id="scratchCanvas"
+    class="scratch-canvas"
+    disable-scroll="true"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  ></canvas>
+
+  <view class="scratch-toolbar">
+    <view class="pen-colors">
+      <view
+        wx:for="{{colors}}"
+        wx:key="value"
+        class="pen-dot {{penColor === item.value ? 'active' : ''}}"
+        style="background: {{item.value}};"
+        data-color="{{item.value}}"
+        bindtap="onPickColor"
+      ></view>
+    </view>
+    <view class="tool-divider"></view>
+    <view class="tool-btn" bindtap="onUndo">撤回</view>
+    <view class="tool-btn" bindtap="onClear">清空</view>
+    <view class="tool-btn tool-close" bindtap="onClose">关闭</view>
+  </view>
+</view>

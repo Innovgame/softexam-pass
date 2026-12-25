@@ -1,0 +1,251 @@
+/* ==========================================================================
+   软考通关 (softexam-pass) — iOS 26 Liquid Glass × Apple Health / Fitness / App Store
+   三层 Design System Tokens (原生微信小程序标准 WebView 渲染，禁用 Skyline)
+   同步自 design-system/tokens.css，基准 375px = 750rpx，同屏活跃模糊层 <= 3
+   ========================================================================== */
+
+page,
+.rk-page {
+  /* --- Layer 1: Primitives --- */
+  --ios-blue: #007AFF;
+  --ios-pink: #FA114F;
+  --ios-green: #28CD41;
+  --ios-lime: #76D600;
+  --ios-cyan: #00A3E0;
+  --ios-orange: #FF9500;
+  --ios-purple: #AF52DE;
+  --ios-indigo: #5856D6;
+  --ios-red: #FF3B30;
+
+  --lg-blur-subtle: 14px;
+  --lg-blur-regular: 24px;
+  --lg-blur-prominent: 32px;
+  --lg-saturate: 190%;
+
+  --rk-radius-xs: 16rpx;
+  --rk-radius-sm: 24rpx;
+  --rk-radius-md: 32rpx;
+  --rk-radius-lg: 44rpx;
+  --rk-radius-xl: 52rpx;
+  --rk-radius-pill: 9999rpx;
+
+  --rk-font-display: -apple-system, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --rk-font-text: -apple-system, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --rk-font-rounded: "SF Pro Rounded", -apple-system, "PingFang SC", sans-serif;
+  --rk-font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --rk-ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --rk-ease-snappy: cubic-bezier(0.32, 0.72, 0, 1);
+  --rk-dur-fast: 140ms;
+  --rk-dur-normal: 260ms;
+  --rk-dur-ring: 520ms;
+
+  /* --- Layer 2: Semantic (Light · Porcelain Mist / Apple Health Luminous) --- */
+  --rk-bg-canvas: #F2F2F7;
+  --rk-bg-card: #FFFFFF;
+  --rk-bg-nested: #F5F5FA;
+  --rk-bg-code: #EFEFF5;
+
+  --rk-text-primary: #111114;
+  --rk-text-secondary: #52525B;
+  --rk-text-tertiary: #6E6E73;
+
+  --rk-border-hairline: rgba(17, 17, 20, 0.08);
+  --rk-border-strong: rgba(17, 17, 20, 0.14);
+
+  /* Liquid Glass Materials (Navigation & Floating Controls Only) */
+  --lg-regular-bg: rgba(255, 255, 255, 0.66);
+  --lg-prominent-bg: rgba(255, 255, 255, 0.78);
+  --lg-active-pill: rgba(0, 122, 255, 0.13);
+  --lg-rim: rgba(255, 255, 255, 0.85);
+  --lg-shadow: 0 16rpx 56rpx rgba(15, 23, 42, 0.10), 0 2rpx 4rpx rgba(15, 23, 42, 0.06),
+               inset 0 2rpx 1rpx rgba(255, 255, 255, 0.96), inset 0 -1rpx 0 rgba(17, 17, 20, 0.07);
+  --rk-card-shadow: 0 4rpx 24rpx rgba(17, 17, 20, 0.045), 0 1rpx 2rpx rgba(17, 17, 20, 0.04);
+
+  /* Fitness Pass Rings */
+  --ring-score: #FA114F;
+  --ring-score-track: rgba(250, 17, 79, 0.16);
+  --ring-daily: #28CD41;
+  --ring-daily-track: rgba(40, 205, 65, 0.18);
+  --ring-review: #00A3E0;
+  --ring-review-track: rgba(0, 163, 224, 0.16);
+
+  /* Semantic Accents (WCAG AA Checked on Light Surfaces) */
+  --rk-brand: #007AFF;
+  --rk-brand-text: #0062CC;
+  --rk-brand-soft: rgba(0, 122, 255, 0.11);
+  --rk-brand-border: rgba(0, 122, 255, 0.28);
+  --rk-on-brand: #FFFFFF;
+
+  --rk-success: #1B9A3D;
+  --rk-success-soft: rgba(40, 205, 65, 0.13);
+  --rk-warning: #C96A00;
+  --rk-warning-vivid: #FF9500;
+  --rk-warning-soft: rgba(255, 149, 0, 0.13);
+  --rk-danger: #D91E48;
+  --rk-danger-soft: rgba(250, 17, 79, 0.11);
+  --rk-purple: #9734CB;
+  --rk-purple-vivid: #AF52DE;
+  --rk-purple-soft: rgba(175, 82, 222, 0.12);
+
+  /* GitHub 365-Day Study Heatmap Scale (Light) */
+  --gh-lv0: #E9EBF0;
+  --gh-lv1: #B8F2C4;
+  --gh-lv2: #5CD879;
+  --gh-lv3: #28CD41;
+  --gh-lv4: #148532;
+  --gh-mock-rim: #FF9500;
+
+  /* Spacing Scale (8rpx Rhythm) */
+  --rk-space-1: 8rpx;
+  --rk-space-2: 16rpx;
+  --rk-space-3: 24rpx;
+  --rk-space-4: 32rpx;
+  --rk-space-5: 40rpx;
+  --rk-space-6: 48rpx;
+  --rk-space-8: 64rpx;
+
+  --rk-stem-size: 30rpx;
+  --btn-h-sm: 60rpx;
+  --btn-h-md: 76rpx;
+  --btn-h-lg: 92rpx;
+  --btn-disabled-opacity: 0.45;
+  --switch-track-off: rgba(120, 120, 128, 0.24);
+  --switch-track-on: #28CD41;
+  --wx-capsule-clearance: 192rpx;
+
+  --rk-ambient: radial-gradient(circle at 12% 4%, rgba(250, 17, 79, 0.08), transparent 36%),
+                radial-gradient(circle at 88% 8%, rgba(0, 122, 255, 0.09), transparent 40%),
+                radial-gradient(circle at 50% 94%, rgba(40, 205, 65, 0.06), transparent 38%);
+}
+
+/* --- Layer 2: Semantic (Dark · Apple Fitness Pure OLED Black) --- */
+.theme-dark {
+  --rk-bg-canvas: #000000;
+  --rk-bg-card: #1C1C1E;
+  --rk-bg-nested: #262629;
+  --rk-bg-code: #141416;
+
+  --rk-text-primary: #F5F5F7;
+  --rk-text-secondary: #AEAEB2;
+  --rk-text-tertiary: #8E8E93;
+
+  --rk-border-hairline: rgba(255, 255, 255, 0.10);
+  --rk-border-strong: rgba(255, 255, 255, 0.18);
+
+  --lg-regular-bg: rgba(36, 36, 40, 0.62);
+  --lg-prominent-bg: rgba(40, 40, 44, 0.74);
+  --lg-active-pill: rgba(255, 255, 255, 0.15);
+  --lg-rim: rgba(255, 255, 255, 0.22);
+  --lg-shadow: 0 24rpx 68rpx rgba(0, 0, 0, 0.65),
+               inset 0 2rpx 1rpx rgba(255, 255, 255, 0.28), inset 0 -1rpx 0 rgba(255, 255, 255, 0.06);
+  --rk-card-shadow: 0 8rpx 36rpx rgba(0, 0, 0, 0.45);
+
+  --ring-score: #FF375F;
+  --ring-score-track: rgba(255, 55, 95, 0.24);
+  --ring-daily: #A4FF00;
+  --ring-daily-track: rgba(164, 255, 0, 0.20);
+  --ring-review: #00D4FF;
+  --ring-review-track: rgba(0, 212, 255, 0.22);
+
+  --rk-brand: #0A84FF;
+  --rk-brand-text: #409CFF;
+  --rk-brand-soft: rgba(10, 132, 255, 0.18);
+  --rk-brand-border: rgba(10, 132, 255, 0.38);
+  --rk-on-brand: #FFFFFF;
+
+  --rk-success: #30D158;
+  --rk-success-soft: rgba(48, 209, 88, 0.16);
+  --rk-warning: #FF9F0A;
+  --rk-warning-vivid: #FF9F0A;
+  --rk-warning-soft: rgba(255, 159, 10, 0.18);
+  --rk-danger: #FF453A;
+  --rk-danger-soft: rgba(255, 69, 58, 0.18);
+  --rk-purple: #BF5AF2;
+  --rk-purple-vivid: #BF5AF2;
+  --rk-purple-soft: rgba(191, 90, 242, 0.18);
+
+  --gh-lv0: #262629;
+  --gh-lv1: rgba(48, 209, 88, 0.28);
+  --gh-lv2: rgba(48, 209, 88, 0.56);
+  --gh-lv3: #30D158;
+  --gh-lv4: #A4FF00;
+  --gh-mock-rim: #FF9F0A;
+
+  --switch-track-off: rgba(120, 120, 128, 0.36);
+  --switch-track-on: #30D158;
+
+  --rk-ambient: radial-gradient(circle at 14% 4%, rgba(255, 55, 95, 0.14), transparent 34%),
+                radial-gradient(circle at 86% 6%, rgba(10, 132, 255, 0.15), transparent 38%),
+                radial-gradient(circle at 50% 96%, rgba(0, 212, 255, 0.10), transparent 38%);
+}
+
+.font-lg {
+  --rk-stem-size: 34rpx;
+}
+
+/* --- Layer 3: Reusable Liquid Glass Utility Classes (Max <= 3 active per screen) --- */
+.lg-surface {
+  background: var(--lg-regular-bg);
+  backdrop-filter: blur(var(--lg-blur-regular)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur-regular)) saturate(var(--lg-saturate));
+  border: 1px solid var(--lg-rim);
+  box-shadow: var(--lg-shadow);
+}
+
+.lg-prominent {
+  background: var(--lg-prominent-bg);
+  backdrop-filter: blur(var(--lg-blur-prominent)) saturate(200%);
+  -webkit-backdrop-filter: blur(var(--lg-blur-prominent)) saturate(200%);
+  border: 1px solid var(--lg-rim);
+  box-shadow: var(--lg-shadow);
+}
+
+/* Standard WebView Fallback: High-Contrast Solid Surface when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  page,
+  .rk-page {
+    --lg-regular-bg: #FFFFFF;
+    --lg-prominent-bg: #FFFFFF;
+    --lg-rim: rgba(17, 17, 20, 0.14);
+  }
+  .theme-dark {
+    --lg-regular-bg: #1C1C1E;
+    --lg-prominent-bg: #262629;
+    --lg-rim: rgba(255, 255, 255, 0.18);
+  }
+  .lg-surface,
+  .lg-prominent {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Accessibility: Reduced Transparency Fallback */
+@media (prefers-reduced-transparency: reduce) {
+  page,
+  .rk-page {
+    --lg-regular-bg: #FFFFFF;
+    --lg-prominent-bg: #FFFFFF;
+    --lg-rim: rgba(17, 17, 20, 0.14);
+  }
+  .theme-dark {
+    --lg-regular-bg: #1C1C1E;
+    --lg-prominent-bg: #262629;
+    --lg-rim: rgba(255, 255, 255, 0.18);
+  }
+  .lg-surface,
+  .lg-prominent {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  page,
+  .rk-page {
+    --rk-dur-fast: 1ms;
+    --rk-dur-normal: 1ms;
+    --rk-dur-ring: 1ms;
+  }
+}

@@ -145,6 +145,13 @@ def test_sync_manifest_size_budget_and_canary_routing(test_env):
     assert dl_resp.status_code == 200
     assert hashlib.sha256(dl_resp.content).hexdigest() == ch04_sha
 
+    # 4b. Decoded JSON mode for WeChat Mini Program wx.request compatibility
+    decoded_resp = client.get("/api/v1/sync/packs/ch04_v1.json.gz?decoded=1")
+    assert decoded_resp.status_code == 200
+    assert decoded_resp.headers["x-pack-gzip-sha256"] == ch04_sha
+    assert decoded_resp.headers["x-pack-json-sha256"] == hashlib.sha256(decoded_resp.content).hexdigest()
+    assert decoded_resp.json()["chapter_id"] == 4
+
     bad_dl = client.get("/api/v1/sync/packs/..%2Fmanifest.json")
     assert bad_dl.status_code in (400, 404)
 

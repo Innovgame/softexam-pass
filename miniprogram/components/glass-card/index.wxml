@@ -1,0 +1,3 @@
+<view class="gc-card {{material === 'regular' ? 'lg-surface' : (material === 'prominent' ? 'lg-prominent' : 'gc-solid')}} {{padded ? 'gc-pad' : ''}}">
+  <slot></slot>
+</view>

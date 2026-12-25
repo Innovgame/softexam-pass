@@ -1,0 +1,52 @@
+<view class="sheet-mask" wx:if="{{open}}" bindtap="onBackdropTap">
+  <view class="sheet-panel lg-prominent {{theme === 'dark' ? 'theme-dark' : ''}}" catchtap="noop">
+    <view class="sheet-handle"></view>
+    <view class="sec-hd">
+      <text class="sec-title">教材页码溯源精讲</text>
+      <text class="sec-more" bindtap="onClose">完成</text>
+    </view>
+
+    <view class="rag-meta-row">
+      <text class="badge badge-ok">预生成缓存 · 合规溯源</text>
+      <text class="badge badge-t2">{{sourceLabel}}</text>
+    </view>
+
+    <!-- Fixed Compliant Preset Buttons ONLY (NO free-text AI chat input) -->
+    <view class="rag-preset-row">
+      <view
+        wx:for="{{presets}}"
+        wx:key="key"
+        class="rag-preset-btn {{activeFollowup === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onSelectPreset"
+      >{{item.label}}</view>
+    </view>
+
+    <scroll-view class="sheet-scroll" scroll-y="true">
+      <view wx:if="{{loading}}" class="rag-loading">正在检索官方教材切片与精讲缓存…</view>
+
+      <block wx:elif="{{explanation}}">
+        <view class="rag-answer-card">
+          <text class="rag-answer-text" user-select="true">{{explanation.answer_markdown}}</text>
+        </view>
+
+        <view class="rag-cite-section" wx:if="{{explanation.citations && explanation.citations.length > 0}}">
+          <text class="rag-cite-hd">原文溯源引用</text>
+          <view
+            wx:for="{{explanation.citations}}"
+            wx:key="index"
+            class="rag-cite-card"
+          >
+            <view class="rag-cite-title-row">
+              <text class="rag-cite-idx">[{{item.index}}]</text>
+              <text class="rag-cite-book">{{item.book_title}}</text>
+              <text wx:if="{{item.page_no}}" class="badge badge-t2 tnum">P{{item.page_no}}</text>
+            </view>
+            <text class="rag-cite-sec">{{item.section_path}}</text>
+            <text class="rag-cite-excerpt" user-select="true">“{{item.excerpt}}”</text>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+</view>

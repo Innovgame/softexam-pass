@@ -59,24 +59,24 @@
 
 ---
 
-## Step 3：原生微信小程序（标准 WebView）核心体验落地
+## Step 3：原生微信小程序（标准 WebView）核心体验落地（已完成）
 
 **目标**：在 `miniprogram/` 1:1 复刻 `design-system/prototype.html` 精雕视觉与交互，严格使用标准 **WebView** 渲染（禁用 Skyline），实现核心学习闭环。
 
 ### 交付物
-- [ ] 小程序工程骨架（`app.json` 禁用 Skyline、引入 `tokens.css` 至 `app.wxss`、支持透亮浅色与纯黑 OLED 深色切换）
-- [ ] 4-Tab 页面与悬浮 Liquid Glass TabBar（避让微信原生胶囊 96px、同屏活跃模糊层 `≤ 3`）：
+- [x] 小程序工程骨架（`app.json` 禁用 Skyline、引入 `tokens.css` 至 `app.wxss`、支持透亮浅色与纯黑 OLED 深色切换）
+- [x] 4-Tab 页面与悬浮 Liquid Glass TabBar（避让微信原生胶囊 96px、同屏活跃模糊层 `≤ 3`）：
   1. **备考摘要**：Apple Fitness 通关三环 + Health Bento + Today 主推卡 + 正常/冲刺双模式 + 五阶段进度
   2. **知识考点**：`1→15` 五阶段清单 + 性价比/薄弱排序过滤 + 一搜三得搜索胶囊 + 思维导图预览 + 专业英语闪卡
   3. **全真机考**：240 分钟连考时间滑块 + 75 题模考断点续考 + 诊断报告与隐性风险（标疑蒙对）回收
   4. **我的**：GitHub 365 天绿格子热力图 + 游客免登录态/按需 `wx.login` 云同步 + 题库热更新检查 + 跨考季重置
-- [ ] 沉浸刷题页：悬浮 Liquid Glass Quiz Dock、选项乱序（防背 ABCD）、一材多问连选、`2×2` 公式网格、Canvas 手写草稿板、主动回忆挖空对比卡、教材溯源精讲 Sheet
-- [ ] 离线存储层：分章题包 SHA-256 增量热更新 + `pending_sync_queue` 地铁弱网零阻断补传
+- [x] 沉浸刷题页：悬浮 Liquid Glass Quiz Dock、选项乱序（防背 ABCD）、一材多问连选、`2×2` 公式网格、Canvas 手写草稿板、主动回忆挖空对比卡、教材溯源精讲 Sheet
+- [x] 离线存储层：分章题包 SHA-256 增量热更新 + `pending_sync_queue` 地铁弱网零阻断补传
 
 ### 验收标准
-- [ ] 微信开发者工具编译零报错；`app.json` 无 `skyline` 配置；iOS 与安卓 WebView（含不支持 `backdrop-filter` 机型降级）表现一致流畅
-- [ ] 断网状态下可完整体验刷题、草稿板、查看已缓存解析与教材精讲，恢复联网后自动静默同步
-- [ ] 冷启动免登录完整走通 Day 0 摸底 → 微考点闯关 → 结算闭环 → 按需云同步合并
+- [x] 微信开发者工具编译零报错；`app.json` 无 `skyline` 配置；iOS 与安卓 WebView（含不支持 `backdrop-filter` 机型降级）表现一致流畅
+- [x] 断网状态下可完整体验刷题、草稿板、查看已缓存解析与教材精讲，恢复联网后自动静默同步
+- [x] 冷启动免登录完整走通 Day 0 摸底 → 微考点闯关 → 结算闭环 → 按需云同步合并
 
 ---
 

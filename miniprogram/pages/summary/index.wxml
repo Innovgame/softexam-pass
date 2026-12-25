@@ -1,0 +1,291 @@
+<view class="rk-page {{theme === 'dark' ? 'theme-dark' : ''}} {{fontSize === 'lg' ? 'font-lg' : ''}}">
+  <nav-bar
+    showModeSwitch="{{true}}"
+    studyMode="{{studyMode}}"
+    theme="{{theme}}"
+    bind:modechange="onModeChange"
+  />
+
+  <view class="rk-scroll-body">
+    <!-- Large Title Header -->
+    <view class="ios-header-row">
+      <view>
+        <view class="ios-date-sub tnum">距软设机考 {{daysLeft}} 天 · 上午 75 分 · 连签 {{currentStreak}} 天</view>
+        <view class="ios-large-title">备考摘要</view>
+      </view>
+      <view class="btn-soft" bindtap="openOnboardSheet">入学摸底</view>
+    </view>
+
+    <!-- Day 0 First-Run Guest Onboarding Banner (No forced login!) -->
+    <view wx:if="{{!onboarded}}" class="day0-banner" bindtap="startDay0Quiz">
+      <view class="day0-left">
+        <view class="badge badge-t2">游客免登录 · Day 0 摸底</view>
+        <view class="day0-title">5 题极速定级 · 生成专属通关节奏</view>
+        <view class="day0-sub">无需注册，3 分钟测出 1→15 章初始估分与薄弱点</view>
+      </view>
+      <view class="btn-ios">5题摸底</view>
+    </view>
+
+    <!-- Apple Fitness 3 Pass Rings Hero Card -->
+    <view class="fitness-ring-card">
+      <fitness-rings
+        size="{{122}}"
+        scorePct="{{fitness.scorePct}}"
+        dailyPct="{{fitness.dailyPct}}"
+        reviewPct="{{fitness.reviewPct}}"
+        scoreText="{{fitness.estimatedScore}}"
+        subText="线 45 分"
+        theme="{{theme}}"
+      />
+
+      <view class="ring-metrics">
+        <view class="rm-row">
+          <view class="rm-lbl rm-score">
+            <text>估分冲刺</text>
+            <text class="tnum">{{fitness.passedLine ? '已过及格线' : ('差' + fitness.gapToPass + '分过线')}}</text>
+          </view>
+          <view class="rm-val tnum">
+            <text>{{fitness.estimatedScore}}</text>
+            <text class="rm-unit"> / 45 分</text>
+          </view>
+        </view>
+
+        <view class="rm-row">
+          <view class="rm-lbl rm-daily">
+            <text>今日闯关</text>
+            <text class="tnum">目标 {{fitness.dailyGoal}} 题</text>
+          </view>
+          <view class="rm-val tnum">
+            <text>{{fitness.todaySolved}}</text>
+            <text class="rm-unit"> / {{fitness.dailyGoal}} 题</text>
+          </view>
+        </view>
+
+        <view class="rm-row">
+          <view class="rm-lbl rm-review">
+            <text>艾宾浩斯</text>
+            <text>连对消除</text>
+          </view>
+          <view class="rm-val tnum">
+            <text>{{dueReviewCount}}</text>
+            <text class="rm-unit"> 题待巩固</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Apple Health 2-Column Bento KPI Cards -->
+    <view class="bento-2">
+      <view class="health-card bento-card" hover-class="ios-row-hover" bindtap="goEbbinghausReview">
+        <view class="hc-head hc-warn">
+          <text>待巩固错题</text>
+          <text class="chevron">›</text>
+        </view>
+        <view class="hc-big tnum">{{dueReviewCount}}<text class="hc-unit"> 题</text></view>
+        <view class="mini-bars">
+          <view class="mini-bar" style="height: 40%;"></view>
+          <view class="mini-bar" style="height: 70%;"></view>
+          <view class="mini-bar hi" style="height: 100%;"></view>
+          <view class="mini-bar" style="height: 55%;"></view>
+          <view class="mini-bar hi" style="height: 86%;"></view>
+          <view class="mini-bar" style="height: 46%;"></view>
+        </view>
+        <view class="hc-sub">1/2/4/7/15天艾宾浩斯推回</view>
+      </view>
+
+      <view class="health-card bento-card" hover-class="ios-row-hover" bindtap="openCompareSheet">
+        <view class="hc-head hc-purple">
+          <text>挖空对比卡</text>
+          <text class="chevron">›</text>
+        </view>
+        <view class="hc-big tnum">4<text class="hc-unit"> 组</text></view>
+        <view class="bento-tags">
+          <text class="badge badge-purple">CMM</text>
+          <text class="badge badge-t2">两级映像</text>
+        </view>
+        <view class="hc-sub">点击遮罩主动回忆自测</view>
+      </view>
+    </view>
+
+    <!-- Health KPI Strip: Countdown + Streak + Hidden Risk -->
+    <view class="bento-3">
+      <view class="kpi-mini-card">
+        <text class="kpi-mini-lbl">距考倒计时</text>
+        <text class="kpi-mini-val tnum">{{daysLeft}}天</text>
+      </view>
+      <view class="kpi-mini-card">
+        <text class="kpi-mini-lbl">连续打卡</text>
+        <text class="kpi-mini-val tnum kpi-green">{{currentStreak}}天</text>
+      </view>
+      <view class="kpi-mini-card" bindtap="goHiddenRiskQuiz">
+        <text class="kpi-mini-lbl">隐性风险</text>
+        <text class="kpi-mini-val tnum kpi-warn">{{hiddenRiskCount}}题 ›</text>
+      </view>
+    </view>
+
+    <!-- Normal Mode Today Card + 1->15 5-Stage Roadmap -->
+    <block wx:if="{{studyMode === 'normal'}}">
+      <view class="today-card">
+        <view class="today-top">
+          <view class="today-kicker">TODAY 主推 · 微考点 3 分钟短冲刺</view>
+          <view class="today-title">数据库三级模式 · SQL连选 · 关系代数</view>
+          <view class="today-desc">第 4 章固定 6 分高 ROI 必拿模块，含一材多问与 2×2 公式网格专项。</view>
+        </view>
+        <view class="today-glass-foot">
+          <text class="today-foot-txt">6–8 题微分组 · 防背 ABCD 乱序</text>
+          <view class="today-cta" bindtap="startTodaySprint">开始闯关</view>
+        </view>
+      </view>
+
+      <view class="sec-hd">
+        <text class="sec-title">1→15 五阶段黄金通关序（前四段稳过50+）</text>
+        <text class="sec-more" bindtap="goTopicsTab">全部 ›</text>
+      </view>
+
+      <view class="ios-group">
+        <view
+          wx:for="{{stages}}"
+          wx:key="stageNo"
+          class="ios-row"
+          hover-class="ios-row-hover"
+          data-chapter="{{item.primaryChapterId}}"
+          bindtap="onTapStage"
+        >
+          <view class="stage-row-left">
+            <view class="sq-ico" style="background: {{item.grad}};">{{item.iconChar}}</view>
+            <view class="stage-info">
+              <view class="stage-title-row">
+                <text class="topic-name">{{item.title}}</text>
+                <text class="badge {{item.done ? 'badge-ok' : 'badge-t1'}} tnum">{{item.scoreLabel}}</text>
+              </view>
+              <text class="topic-meta">{{item.desc}}</text>
+              <view class="seg-bar">
+                <view
+                  wx:for="{{item.segs}}"
+                  wx:for-item="seg"
+                  wx:key="*this"
+                  class="seg-unit {{seg}}"
+                ></view>
+              </view>
+            </view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- Sprint Mode Hero Card + High-ROI Actions -->
+    <block wx:else>
+      <view class="today-card sprint-hero">
+        <view class="today-top">
+          <view class="today-kicker">SPRINT MODE · 考前 14 天极速冲刺</view>
+          <view class="today-title">抛弃偏题 · 死磕 55 分必背核心</view>
+          <view class="today-desc">聚焦 10.软件工程(10分) / 4.数据库(6分) / 8.操作系统(6分) + 90 分钟上午提速。</view>
+        </view>
+        <view class="today-glass-foot">
+          <text class="today-foot-txt">每日目标已自动升至 30 题</text>
+          <view class="today-cta sprint-cta" bindtap="startSprintHighRoi">极速开刷</view>
+        </view>
+      </view>
+
+      <view class="ios-group">
+        <view class="ios-row" hover-class="ios-row-hover" bindtap="openCompareSheet">
+          <view class="stage-row-left">
+            <view class="sq-ico" style="background: linear-gradient(145deg, #BF5AF2, #9734CB);">卡</view>
+            <view>
+              <view class="topic-name">高频易混淆挖空自测卡</view>
+              <view class="topic-meta">CMM 分级 / 两级映像 / 聚合组合 / HAVING</view>
+            </view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+        <view class="ios-row" hover-class="ios-row-hover" bindtap="goExamTab">
+          <view class="stage-row-left">
+            <view class="sq-ico" style="background: linear-gradient(145deg, #FF9F0A, #D97706);">考</view>
+            <view>
+              <view class="topic-name">90 分钟上午限时模考冲刺</view>
+              <view class="topic-meta">练上午省 30 分钟顺延下午案例题节奏</view>
+            </view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- Day 0 Onboarding Role Sheet -->
+  <view class="sheet-mask" wx:if="{{showOnboardSheet}}" bindtap="closeSheets">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sec-hd">
+        <text class="sec-title">Day 0 入学定级（游客免登录）</text>
+        <text class="sec-more" bindtap="closeSheets">关闭</text>
+      </view>
+      <view class="onboard-desc">选择当前基础快速估分，或直接做 5 道跨章摸底题：</view>
+      <view class="onboard-list">
+        <view class="onboard-item" data-role="计算机科班生" data-score="44.5" bindtap="applyOnboardRole">
+          <view>
+            <view class="topic-name">计算机科班生</view>
+            <view class="topic-meta">重点速补软件工程 / 设计模式 / 知识产权</view>
+          </view>
+          <text class="badge badge-ok tnum">44.5分起</text>
+        </view>
+        <view class="onboard-item" data-role="在职程序员" data-score="39.0" bindtap="applyOnboardRole">
+          <view>
+            <view class="topic-name">在职开发工程师</view>
+            <view class="topic-meta">按 1→15 稳扎硬件流水线 / OS / 编译原理</view>
+          </view>
+          <text class="badge badge-t2 tnum">39.0分起</text>
+        </view>
+        <view class="onboard-item" data-role="非科班冲刺" data-score="32.5" bindtap="applyOnboardRole">
+          <view>
+            <view class="topic-name">跨专业零基础冲刺</view>
+            <view class="topic-meta">强绑定教材页码溯源 + 主动回忆挖空卡</view>
+          </view>
+          <text class="badge badge-t1 tnum">32.5分起</text>
+        </view>
+      </view>
+      <view class="btn-ios btn-full" bindtap="startDay0Quiz">进入 5 题快速摸底实战 →</view>
+    </view>
+  </view>
+
+  <!-- Active-Recall Cloze Comparison Sheet -->
+  <view class="sheet-mask" wx:if="{{showCompareSheet}}" bindtap="closeSheets">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sec-hd">
+        <text class="sec-title">易混淆对比卡（主动回忆）</text>
+        <view class="compare-hd-actions">
+          <text class="btn-soft" bindtap="toggleAllCloze">{{clozeMaskAll ? '全部揭晓' : '重新遮罩'}}</text>
+          <text class="sec-more" bindtap="closeSheets">完成</text>
+        </view>
+      </view>
+      <view class="onboard-desc">先在脑中默念答案，再点击蓝色遮罩胶囊逐项核对！</view>
+      <scroll-view class="sheet-scroll" scroll-y="true">
+        <view class="compare-list">
+          <view wx:for="{{compareCards}}" wx:key="id" class="compare-card">
+            <view class="compare-card-title">{{item.title}}</view>
+            <view class="compare-grid">
+              <view class="compare-col">
+                <text class="compare-lbl">{{item.leftLabel}}</text>
+                <view
+                  class="cloze-pill {{revealedMap[item.id + '_l'] ? 'revealed' : 'masked'}}"
+                  data-key="{{item.id}}_l"
+                  bindtap="toggleClozeCell"
+                >{{revealedMap[item.id + '_l'] ? item.leftAnswer : '点此揭晓'}}</view>
+              </view>
+              <view class="compare-col">
+                <text class="compare-lbl">{{item.rightLabel}}</text>
+                <view
+                  class="cloze-pill {{revealedMap[item.id + '_r'] ? 'revealed' : 'masked'}}"
+                  data-key="{{item.id}}_r"
+                  bindtap="toggleClozeCell"
+                >{{revealedMap[item.id + '_r'] ? item.rightAnswer : '点此揭晓'}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

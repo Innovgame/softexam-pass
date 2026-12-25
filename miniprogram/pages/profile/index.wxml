@@ -1,0 +1,194 @@
+<view class="rk-page {{theme === 'dark' ? 'theme-dark' : ''}} {{fontSize === 'lg' ? 'font-lg' : ''}}">
+  <nav-bar title="我的" theme="{{theme}}" />
+
+  <view class="rk-scroll-body">
+    <view class="ios-header-row">
+      <view>
+        <view class="ios-date-sub">个人备考资产 · 游客可用 / 按需云同步</view>
+        <view class="ios-large-title">我的</view>
+      </view>
+      <view class="btn-ios" bindtap="onTapCloudSync">
+        {{syncingAuth ? '同步中…' : (auth.isLoggedIn ? '立即同步' : '微信云同步')}}
+      </view>
+    </view>
+
+    <!-- User / Guest Status Card + Embedded 365-Day GitHub Heatmap -->
+    <view class="health-card">
+      <view class="user-card-top">
+        <view class="sq-ico user-avatar">{{auth.isLoggedIn ? '云' : '游'}}</view>
+        <view class="user-info">
+          <view class="user-name-row">
+            <text class="user-name">{{auth.isLoggedIn && auth.user ? auth.user.nickname : '本地游客免登录态'}}</text>
+            <text class="badge {{auth.isLoggedIn ? 'badge-ok' : 'badge-t1'}}">
+              {{auth.isLoggedIn ? '已云同步' : '免登录'}}
+            </text>
+          </view>
+          <text class="topic-meta">
+            {{auth.isLoggedIn ? '已绑定微信 OpenID 原子合并进度' : '所有刷题/热力图存本地 · 按需开启微信云端合并'}}
+          </text>
+        </view>
+      </view>
+
+      <!-- Pending Offline Queue Indicator -->
+      <view class="queue-strip">
+        <view class="queue-left">
+          <text class="queue-dot {{pendingCounts.totalCount > 0 ? 'dot-warn' : 'dot-ok'}}"></text>
+          <text class="queue-txt tnum">
+            离线待补传队列：{{pendingCounts.syncCount}} 条记录 · {{pendingCounts.feedbackCount}} 条纠错
+          </text>
+        </view>
+        <text class="sec-more" bindtap="onManualFlushQueue">{{flushingQueue ? '补传中…' : '立即补传'}}</text>
+      </view>
+
+      <view class="hm-divider"></view>
+
+      <!-- Embedded 365-Day Scrollable GitHub Heatmap -->
+      <heatmap-365
+        heatmap="{{heatmap}}"
+        yearMode="{{heatmapYear}}"
+        bind:yearchange="onHeatmapYearChange"
+        bind:share="openShareHeatmapSheet"
+      />
+    </view>
+
+    <!-- Delta Hot-Update Management Card -->
+    <view class="health-card hot-update-card">
+      <view class="hot-top">
+        <view class="hot-left">
+          <view class="hot-title">云端题库免发版增量热更新</view>
+          <view class="topic-meta tnum">
+            本地版本 {{packMeta.globalVersion}} · 已载入 {{totalQuestionsAvailable}} 题 · SHA-256 校验
+          </view>
+          <view wx:if="{{hotUpdateStatus}}" class="hot-status">{{hotUpdateStatus}}</view>
+        </view>
+        <view class="btn-ios" bindtap="onCheckHotUpdate">
+          {{checkingUpdate ? '更新中…' : '检查更新'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- Study Assets Group -->
+    <view class="ios-group">
+      <view class="ios-row" hover-class="ios-row-hover" bindtap="goWrongbookQuiz">
+        <view class="row-left">
+          <view class="sq-ico" style="background: linear-gradient(145deg, #FF375F, #D91E48);">错</view>
+          <view>
+            <view class="topic-name">艾宾浩斯错题本</view>
+            <view class="topic-meta">防背 ABCD 乱序巩固 · 含标疑蒙对回收</view>
+          </view>
+        </view>
+        <text class="badge badge-must tnum">{{dueReviewCount}} 题</text>
+      </view>
+
+      <view class="ios-row" hover-class="ios-row-hover" bindtap="goVocabPage">
+        <view class="row-left">
+          <view class="sq-ico" style="background: linear-gradient(145deg, #AF52DE, #7E22CE);">词</view>
+          <view>
+            <view class="topic-name">第 15 章专业英语闪卡</view>
+            <view class="topic-meta">高频计算机专业词汇与 3 步答题 SOP</view>
+          </view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+
+    <!-- Settings & Preferences Group -->
+    <view class="ios-group">
+      <!-- Appearance Theme Mode -->
+      <view class="ios-row theme-row">
+        <view class="row-left">
+          <view class="sq-ico" style="background: linear-gradient(145deg, #48484A, #2C2C2E);">夜</view>
+          <view>
+            <view class="topic-name">外观模式</view>
+            <view class="topic-meta">Porcelain Mist 浅色 / Fitness 纯黑 OLED</view>
+          </view>
+        </view>
+        <view class="theme-pills">
+          <view
+            wx:for="{{themeOptions}}"
+            wx:key="key"
+            class="theme-pill {{settings.themeMode === item.key ? 'active' : ''}}"
+            data-mode="{{item.key}}"
+            bindtap="onChangeThemeMode"
+          >{{item.label}}</view>
+        </view>
+      </view>
+
+      <!-- Target Exam Date Picker -->
+      <picker mode="date" value="{{settings.examTargetDate}}" start="2025-01-01" end="2030-12-31" bindchange="onDateChange">
+        <view class="ios-row" hover-class="ios-row-hover">
+          <view class="row-left">
+            <view class="sq-ico" style="background: linear-gradient(145deg, #007AFF, #0062CC);">期</view>
+            <view>
+              <view class="topic-name">目标考季日期</view>
+              <view class="topic-meta">联动顶部距考倒计时与冲刺节奏</view>
+            </view>
+          </view>
+          <text class="badge badge-t2 tnum">{{settings.examTargetDate}} ›</text>
+        </view>
+      </picker>
+
+      <!-- Font Size Toggle -->
+      <view class="ios-row" hover-class="ios-row-hover" bindtap="onToggleFontSize">
+        <view class="row-left">
+          <view class="sq-ico" style="background: linear-gradient(145deg, #636366, #3A3A3C);">Aa</view>
+          <view>
+            <view class="topic-name">刷题护眼字号</view>
+            <view class="topic-meta">切换标准 30rpx / 大字 34rpx 题干排版</view>
+          </view>
+        </view>
+        <text class="badge badge-know">{{settings.fontSize === 'lg' ? '大字 34rpx' : '标准 30rpx'}}</text>
+      </view>
+
+      <!-- Cross-Season Retake Reset -->
+      <view class="ios-row" hover-class="ios-row-hover" bindtap="openResetSheet">
+        <view class="row-left">
+          <view class="sq-ico" style="background: linear-gradient(145deg, #FF9F0A, #D97706);">新</view>
+          <view>
+            <view class="topic-name">跨考季二战一键重置</view>
+            <view class="topic-meta">归档旧考季快照，保留 15 章薄弱画像</view>
+          </view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Reset Season Confirm Sheet -->
+  <view class="sheet-mask" wx:if="{{showResetSheet}}" bindtap="closeSheets">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sec-hd">
+        <text class="sec-title">跨考季二战一键重置</text>
+        <text class="sec-more" bindtap="closeSheets">取消</text>
+      </view>
+      <view class="reset-info">
+        系统将归档当前考季做题快照，完整保留 1→15 章薄弱章节画像，并清零当前待复习队列与断点存档，助你零负担重启新考季备考。
+      </view>
+      <view class="btn-danger btn-full" bindtap="confirmResetSeason">
+        {{resetting ? '归档重置中…' : '确认归档并开启新考季'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- Share Heatmap Battle Report Sheet -->
+  <view class="sheet-mask" wx:if="{{showShareSheet}}" bindtap="closeSheets">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sec-hd">
+        <text class="sec-title">软设备考绿格子战报</text>
+        <text class="sec-more" bindtap="closeSheets">关闭</text>
+      </view>
+      <view class="share-poster">
+        <view class="share-poster-kicker">软考通关 · softexam-pass 冲刺打卡</view>
+        <view class="share-poster-big tnum">
+          连续备考 {{heatmap.currentStreak || 0}} 天 · 累计 {{heatmap.totalSolved || 0}} 题
+        </view>
+        <view class="share-poster-meta tnum">
+          活跃 {{heatmap.activeDays || 0}} 天 · 全真模考 {{heatmap.mockDaysCount || 0}} 次 · 最长连签 {{heatmap.longestStreak || 0}} 天
+        </view>
+      </view>
+      <button class="btn-ios btn-full" open-type="share" bindtap="closeSheets">转发给考友 / 备考群</button>
+    </view>
+  </view>
+</view>

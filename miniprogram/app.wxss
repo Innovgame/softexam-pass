@@ -1,0 +1,447 @@
+@import "./styles/tokens.wxss";
+
+page {
+  font-family: var(--rk-font-text);
+  background-color: var(--rk-bg-canvas);
+  color: var(--rk-text-primary);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+scroll-view,
+button,
+input,
+textarea {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  line-height: 1.25;
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
+}
+
+button::after {
+  border: none;
+}
+
+.rk-page {
+  min-height: 100vh;
+  background-color: var(--rk-bg-canvas);
+  background-image: var(--rk-ambient);
+  color: var(--rk-text-primary);
+  transition: background-color 220ms ease, color 180ms ease;
+}
+
+.rk-scroll-body {
+  padding: 12rpx 28rpx calc(196rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.rk-subpage-body {
+  padding: 12rpx 28rpx calc(190rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--rk-font-mono);
+}
+
+/* Typography */
+.ios-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 4rpx 4rpx 0;
+}
+
+.ios-date-sub {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--rk-text-tertiary);
+  letter-spacing: 0.02em;
+  margin-bottom: 6rpx;
+}
+
+.ios-large-title {
+  font-size: 56rpx;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--rk-text-primary);
+}
+
+.sec-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rpx 6rpx 0;
+}
+
+.sec-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--rk-text-primary);
+}
+
+.sec-more {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--rk-brand-text);
+}
+
+/* Solid Content Cards (Apple Health / Grouped Lists) */
+.health-card {
+  background: var(--rk-bg-card);
+  border-radius: var(--rk-radius-lg);
+  padding: 26rpx;
+  border: 1px solid var(--rk-border-hairline);
+  box-shadow: var(--rk-card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.ios-group {
+  background: var(--rk-bg-card);
+  border-radius: var(--rk-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--rk-border-hairline);
+  box-shadow: var(--rk-card-shadow);
+}
+
+.ios-row {
+  width: 100%;
+  padding: 22rpx 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  border-bottom: 1px solid var(--rk-border-hairline);
+  text-align: left;
+}
+
+.ios-row:last-child {
+  border-bottom: none;
+}
+
+.ios-row-hover {
+  background: var(--rk-bg-nested);
+}
+
+/* SF-Style Gradient Squircle Icons */
+.sq-ico {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+  font-size: 24rpx;
+  font-weight: 800;
+  box-shadow: inset 0 2rpx 1rpx rgba(255, 255, 255, 0.35);
+}
+
+/* Semantic Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  padding: 6rpx 14rpx;
+  border-radius: var(--rk-radius-pill);
+  font-size: 20rpx;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-must {
+  background: var(--rk-danger-soft);
+  color: var(--rk-danger);
+}
+
+.badge-know {
+  background: var(--rk-bg-nested);
+  color: var(--rk-text-tertiary);
+}
+
+.badge-t1 {
+  background: var(--rk-warning-soft);
+  color: var(--rk-warning);
+}
+
+.badge-t2 {
+  background: var(--rk-brand-soft);
+  color: var(--rk-brand-text);
+}
+
+.badge-ok {
+  background: var(--rk-success-soft);
+  color: var(--rk-success);
+}
+
+.badge-purple {
+  background: var(--rk-purple-soft);
+  color: var(--rk-purple);
+}
+
+/* Buttons (Primary / Soft / Ghost / Danger) */
+.btn-ios {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 28rpx;
+  border-radius: var(--rk-radius-pill);
+  background: var(--rk-brand);
+  color: var(--rk-on-brand);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 22rpx;
+  border-radius: var(--rk-radius-pill);
+  background: var(--rk-brand-soft);
+  color: var(--rk-brand-text);
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 22rpx;
+  border-radius: var(--rk-radius-pill);
+  background: var(--rk-bg-nested);
+  color: var(--rk-text-secondary);
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 28rpx;
+  border-radius: var(--rk-radius-pill);
+  background: var(--rk-danger);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.btn-full {
+  width: 100%;
+  height: 88rpx;
+  font-size: 28rpx;
+}
+
+.btn-hover {
+  opacity: 0.82;
+  transform: scale(0.985);
+}
+
+/* App Store Today Hero Card */
+.today-card {
+  border-radius: var(--rk-radius-xl);
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(145deg, #0A2463 0%, #0062CC 46%, #00A3E0 100%);
+  color: #FFFFFF;
+  box-shadow: 0 24rpx 56rpx rgba(0, 98, 204, 0.22);
+}
+
+.today-card.sprint-hero {
+  background: linear-gradient(145deg, #7C1538 0%, #FA114F 48%, #FF9500 100%);
+  box-shadow: 0 24rpx 56rpx rgba(250, 17, 79, 0.25);
+}
+
+.today-card.mock-hero {
+  background: linear-gradient(145deg, #2E1065 0%, #5856D6 50%, #AF52DE 100%);
+  box-shadow: 0 24rpx 56rpx rgba(88, 86, 214, 0.24);
+}
+
+.today-top {
+  padding: 30rpx 32rpx 26rpx;
+}
+
+.today-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 18rpx;
+  border-radius: var(--rk-radius-pill);
+  background: rgba(255, 255, 255, 0.20);
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.today-title {
+  font-size: 38rpx;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 16rpx;
+  line-height: 1.22;
+}
+
+.today-desc {
+  font-size: 24rpx;
+  opacity: 0.90;
+  margin-top: 10rpx;
+  line-height: 1.48;
+}
+
+.today-glass-foot {
+  padding: 20rpx 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  background: rgba(12, 18, 32, 0.32);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.today-cta {
+  padding: 14rpx 28rpx;
+  border-radius: var(--rk-radius-pill);
+  background: #FFFFFF;
+  color: #0062CC;
+  font-size: 24rpx;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Progress Bars */
+.seg-bar {
+  display: flex;
+  gap: 6rpx;
+  margin-top: 10rpx;
+}
+
+.seg-unit {
+  height: 8rpx;
+  flex: 1;
+  border-radius: var(--rk-radius-pill);
+  background: var(--rk-border-hairline);
+}
+
+.seg-unit.done {
+  background: var(--rk-success);
+}
+
+.seg-unit.now {
+  background: var(--rk-brand);
+}
+
+.mastery-bar {
+  height: 8rpx;
+  border-radius: var(--rk-radius-pill);
+  background: var(--rk-border-hairline);
+  margin-top: 10rpx;
+  overflow: hidden;
+}
+
+.mastery-fill {
+  height: 100%;
+  border-radius: var(--rk-radius-pill);
+}
+
+/* Active Recall Cloze Pill */
+.cloze-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 14rpx;
+  border-radius: 12rpx;
+  font-weight: 700;
+  font-size: 22rpx;
+}
+
+.cloze-pill.masked {
+  background: var(--rk-brand);
+  color: #FFFFFF;
+}
+
+.cloze-pill.revealed {
+  background: var(--rk-success-soft);
+  color: var(--rk-success);
+}
+
+/* Bottom Sheet Overlay */
+.sheet-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.48);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.sheet-panel {
+  width: 100%;
+  max-height: 84vh;
+  border-radius: 52rpx 52rpx 0 0;
+  padding: 20rpx 32rpx calc(40rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  background: var(--rk-bg-card);
+  border-top: 1px solid var(--rk-border-strong);
+  box-shadow: 0 -16rpx 48rpx rgba(0, 0, 0, 0.25);
+}
+
+.sheet-handle {
+  width: 76rpx;
+  height: 9rpx;
+  border-radius: var(--rk-radius-pill);
+  background: var(--rk-border-strong);
+  margin: 0 auto 4rpx;
+  flex-shrink: 0;
+}
+
+.sheet-scroll {
+  max-height: 68vh;
+}
+
+.topic-name {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--rk-text-primary);
+}
+
+.topic-meta {
+  font-size: 22rpx;
+  color: var(--rk-text-tertiary);
+  margin-top: 4rpx;
+  line-height: 1.4;
+}
+
+.chevron {
+  font-size: 32rpx;
+  color: var(--rk-text-tertiary);
+  font-weight: 600;
+}

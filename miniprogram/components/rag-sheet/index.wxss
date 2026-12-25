@@ -1,0 +1,105 @@
+.rag-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.rag-preset-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+.rag-preset-btn {
+  flex: 1;
+  height: 68rpx;
+  border-radius: 9999rpx;
+  background: var(--rk-bg-nested);
+  color: var(--rk-text-secondary);
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rk-border-hairline);
+}
+
+.rag-preset-btn.active {
+  background: var(--rk-brand);
+  color: #FFFFFF;
+  border-color: var(--rk-brand);
+}
+
+.rag-loading {
+  padding: 48rpx 20rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--rk-text-tertiary);
+}
+
+.rag-answer-card {
+  padding: 24rpx;
+  border-radius: 32rpx;
+  background: var(--rk-bg-nested);
+  margin-bottom: 20rpx;
+}
+
+.rag-answer-text {
+  font-size: 27rpx;
+  line-height: 1.65;
+  color: var(--rk-text-primary);
+}
+
+.rag-cite-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  padding-bottom: 16rpx;
+}
+
+.rag-cite-hd {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: var(--rk-text-tertiary);
+}
+
+.rag-cite-card {
+  padding: 20rpx 22rpx;
+  border-radius: 26rpx;
+  background: var(--rk-bg-nested);
+  border-left: 6rpx solid var(--rk-brand);
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.rag-cite-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-wrap: wrap;
+}
+
+.rag-cite-idx {
+  font-size: 22rpx;
+  font-weight: 800;
+  color: var(--rk-brand-text);
+}
+
+.rag-cite-book {
+  font-size: 23rpx;
+  font-weight: 700;
+  color: var(--rk-text-primary);
+}
+
+.rag-cite-sec {
+  font-size: 21rpx;
+  font-weight: 600;
+  color: var(--rk-brand-text);
+}
+
+.rag-cite-excerpt {
+  font-size: 22rpx;
+  line-height: 1.55;
+  color: var(--rk-text-secondary);
+}

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import gzip
+import hashlib
 import json
 import re
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from sqlalchemy import desc, select
 from sqlalchemy.orm import Session
 
@@ -122,11 +124,15 @@ def get_sync_manifest(
     )
 
 
-@router.get("/packs/{filename}")
+@router.get("/packs/{filename}", response_model=None)
 def download_static_pack(
     filename: str,
+    decoded: bool = Query(
+        default=False,
+        description="When true, decompress .json.gz on the server for WeChat wx.request JSON compatibility",
+    ),
     settings: ServerSettings = Depends(get_app_settings),
-) -> FileResponse:
+) -> Response:
     if not _SAFE_PACK_FILENAME_RE.match(filename):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -136,6 +142,21 @@ def download_static_pack(
     packs_root = settings.packs_dir.resolve()
     if packs_root not in pack_path.parents or not pack_path.is_file():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pack file not found")
+
+    if decoded:
+        gz_bytes = pack_path.read_bytes()
+        gz_sha256 = hashlib.sha256(gz_bytes).hexdigest()
+        raw_json_bytes = gzip.decompress(gz_bytes)
+        json_sha256 = hashlib.sha256(raw_json_bytes).hexdigest()
+        return Response(
+            content=raw_json_bytes,
+            media_type="application/json; charset=utf-8",
+            headers={
+                "X-Pack-Gzip-SHA256": gz_sha256,
+                "X-Pack-JSON-SHA256": json_sha256,
+                "Cache-Control": "public, max-age=300",
+            },
+        )
 
     return FileResponse(
         path=pack_path,

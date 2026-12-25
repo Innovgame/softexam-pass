@@ -1,0 +1,259 @@
+<view class="rk-page {{theme === 'dark' ? 'theme-dark' : ''}} {{fontSize === 'lg' ? 'font-lg' : ''}}">
+  <nav-bar showBack="{{true}}" title="{{navTitle}}" theme="{{theme}}" />
+
+  <!-- Sleek Top Progress Hairline -->
+  <view class="quiz-progress-strip">
+    <view class="quiz-progress-fill" style="width: {{progressPct}}%;"></view>
+  </view>
+
+  <!-- Main Quiz Workspace -->
+  <view class="rk-subpage-body" wx:if="{{!settled && currentQuestion}}">
+    <!-- Top Meta & Controls Bar -->
+    <view class="quiz-meta-bar">
+      <view class="quiz-meta-left">
+        <text class="badge badge-t2 tnum">{{currentIndex + 1}} / {{questions.length}}</text>
+        <view class="badge {{shuffleEnabled ? 'badge-t1' : 'badge-know'}}" bindtap="onToggleShuffle">
+          {{shuffleEnabled ? '防背ABCD 乱序开 ↻' : '原始顺序'}}
+        </view>
+        <text wx:if="{{mode === 'mock'}}" class="badge badge-must tnum">{{mockTimerText}}</text>
+      </view>
+
+      <view class="quiz-meta-right">
+        <view class="btn-ghost mini-btn" bindtap="openReportSheet">纠错</view>
+        <view wx:if="{{mode !== 'mock'}}" class="mode-seg">
+          <view
+            class="mode-seg-item {{viewMode === 'practice' ? 'active' : ''}}"
+            data-vmode="practice"
+            bindtap="onSwitchViewMode"
+          >刷题</view>
+          <view
+            class="mode-seg-item {{viewMode === 'recite' ? 'active' : ''}}"
+            data-vmode="recite"
+            bindtap="onSwitchViewMode"
+          >背题</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Primary Question Card -->
+    <view class="quiz-card">
+      <view class="q-tags-row">
+        <text class="badge {{currentQuestion.importance === '必背' ? 'badge-must' : 'badge-know'}}">
+          {{currentQuestion.importance || '必背'}}
+        </text>
+        <text class="q-topic-lbl">{{currentQuestion.topic_name}}</text>
+        <text wx:if="{{currentQuestion.exam_session}}" class="q-session tnum">
+          {{currentQuestion.exam_session}}{{currentQuestion.exam_no ? (' · (' + currentQuestion.exam_no + ')') : ''}}
+        </text>
+      </view>
+
+      <view wx:if="{{currentQuestion.formula_hint}}" class="formula-hint-bar">
+        {{currentQuestion.formula_hint}}
+      </view>
+
+      <!-- Active-Recall Cloze Self-Check Card (before answering) -->
+      <view wx:if="{{currentQuestion.recall_cue && !currentAnswered && viewMode === 'practice'}}" class="recall-card">
+        <view class="recall-hd" bindtap="onToggleRecallCue">
+          <text class="recall-lbl">主动回忆自测提示</text>
+          <text class="cloze-pill {{recallExpanded ? 'revealed' : 'masked'}}">
+            {{recallExpanded ? '收起思路' : '点此自测思路'}}
+          </text>
+        </view>
+        <view wx:if="{{recallExpanded}}" class="recall-body">
+          {{currentQuestion.recall_cue}}
+        </view>
+      </view>
+
+      <!-- Shared Question Stem -->
+      <view class="quiz-stem" user-select="true">{{currentQuestion.shared_stem}}</view>
+
+      <!-- Optional Code / SQL / Formula Block -->
+      <view wx:if="{{currentQuestion.code_block}}" class="quiz-code mono" user-select="true">
+        {{currentQuestion.code_block}}
+      </view>
+
+      <!-- Optional Diagram Images -->
+      <view wx:if="{{currentQuestion.diagram_urls && currentQuestion.diagram_urls.length > 0}}" class="diagram-list">
+        <image
+          wx:for="{{currentQuestion.diagram_urls}}"
+          wx:key="*this"
+          class="diagram-img"
+          src="{{item}}"
+          mode="widthFix"
+          data-src="{{item}}"
+          bindtap="previewDiagram"
+        />
+      </view>
+
+      <!-- Multi-Blank Sub-Question Switcher Pills -->
+      <view wx:if="{{currentQuestion.sub_questions.length > 1}}" class="subq-tabs">
+        <view
+          wx:for="{{currentQuestion.sub_questions}}"
+          wx:key="label"
+          class="subq-tab {{activeSubIndex === index ? 'active' : ''}} {{subStatusList[index] ? ('st-' + subStatusList[index]) : ''}}"
+          data-subidx="{{index}}"
+          bindtap="onSelectSubTab"
+        >
+          第 ({{item.label || (index + 1)}}) 空
+        </view>
+      </view>
+
+      <!-- Options List OR 2x2 Formula Grid -->
+      <view class="opt-list {{isGrid2x2 ? 'grid-2x2' : ''}}">
+        <view
+          wx:for="{{displayOptions}}"
+          wx:key="originalIndex"
+          class="opt-btn {{item.stateClass}}"
+          data-origidx="{{item.originalIndex}}"
+          bindtap="onSelectOption"
+        >
+          <view class="opt-head">
+            <view class="opt-key tnum">{{item.keyBadge}}</view>
+            <text wx:if="{{item.statusTag}}" class="badge {{item.statusTagClass}}">{{item.statusTag}}</text>
+          </view>
+          <text class="opt-text {{isGrid2x2 ? 'mono' : ''}}">{{item.text}}</text>
+        </view>
+      </view>
+
+      <!-- Official Analysis & Recall Comparison Box (shown after answer in practice/recite) -->
+      <view wx:if="{{showAnalysis}}" class="analysis-box">
+        <view class="analysis-hd">
+          <view class="analysis-hd-left">
+            <text class="badge {{currentSubCorrect ? 'badge-ok' : (viewMode === 'recite' ? 'badge-t2' : 'badge-must')}}">
+              {{viewMode === 'recite' ? '背题精解' : (currentSubCorrect ? '回答正确' : '回答有误')}}
+            </text>
+            <text class="analysis-ans tnum">
+              正确答案：{{displayAnswerLabel}}{{shuffleEnabled ? ('（原选项 ' + originalAnswerLabel + '）') : ''}}
+            </text>
+          </view>
+          <text class="sec-more" bindtap="openRagSheet">教材溯源 ›</text>
+        </view>
+        <text class="analysis-text" user-select="true">{{currentSubAnalysis}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Settlement Summary View (when finished or mock submitted) -->
+  <view class="rk-subpage-body" wx:elif="{{settled && settlement}}">
+    <view class="health-card settle-hero">
+      <view class="badge {{settlement.passed ? 'badge-ok' : 'badge-t1'}}">
+        {{settlement.modeLabel}} · 已完成
+      </view>
+      <view class="settle-big tnum">{{settlement.accuracyPct}}%</view>
+      <view class="settle-sub tnum">
+        答对 {{settlement.correctCount}} / {{settlement.totalCount}} 题
+        <text wx:if="{{settlement.mockScore !== null}}"> · 折合机考 {{settlement.mockScore}} / 75 分</text>
+      </view>
+      <view class="settle-grid">
+        <view class="settle-stat">
+          <text class="settle-stat-lbl">隐性风险（标疑蒙对）</text>
+          <text class="settle-stat-val tnum warn-txt">{{settlement.hiddenRiskCount}} 题</text>
+        </view>
+        <view class="settle-stat">
+          <text class="settle-stat-lbl">下次艾宾浩斯复习</text>
+          <text class="settle-stat-val tnum brand-txt">{{settlement.nextReviewText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Gentle WeChat Subscription Reminder (ONLY in settlement view per compliance) -->
+    <view class="health-card">
+      <view class="topic-name">艾宾浩斯跨天温和召回</view>
+      <view class="topic-meta">仅在错题到达 1/2/4/7 天最佳遗忘临界点时推送 1 条微信服务通知，绝不频繁打扰。</view>
+      <view class="btn-soft btn-full" bindtap="onRequestSubscribeReminder">
+        {{subscribeDone ? '已开启艾宾浩斯复习提醒 ✓' : '开启艾宾浩斯复习提醒'}}
+      </view>
+    </view>
+
+    <view class="settle-actions">
+      <view wx:if="{{settlement.hiddenRiskCount > 0}}" class="btn-soft btn-full" bindtap="startHiddenRiskNow">
+        立即回收 {{settlement.hiddenRiskCount}} 道标疑蒙对题
+      </view>
+      <view class="btn-ios btn-full" bindtap="onReturnBack">返回继续备考</view>
+    </view>
+  </view>
+
+  <!-- Floating Liquid Glass Quiz Dock (1 prominent glass layer on screen) -->
+  <view wx:if="{{!settled && currentQuestion}}" class="quiz-dock lg-prominent">
+    <view class="dock-btn" bindtap="onPrevQuestion">
+      <text class="dock-sym">‹</text>
+      <text class="dock-lbl">上题</text>
+    </view>
+    <view class="dock-btn" bindtap="openCardDrawer">
+      <text class="dock-sym tnum">{{currentIndex + 1}}</text>
+      <text class="dock-lbl">题卡</text>
+    </view>
+    <view class="dock-btn {{scratchOpen ? 'active-tool' : ''}}" bindtap="toggleScratchpad">
+      <text class="dock-sym">笔</text>
+      <text class="dock-lbl">草稿</text>
+    </view>
+    <view class="dock-btn {{currentFlagged ? 'flagged' : ''}}" bindtap="onToggleFlag">
+      <text class="dock-sym">旗</text>
+      <text class="dock-lbl">{{currentFlagged ? '已标疑' : '标疑'}}</text>
+    </view>
+    <view class="dock-btn dock-brand" bindtap="openRagSheet">
+      <text class="dock-sym">书</text>
+      <text class="dock-lbl">精讲</text>
+    </view>
+    <view class="btn-ios dock-next-btn" bindtap="onNextOrSubmit">
+      {{currentIndex === questions.length - 1 ? '交卷' : '下题'}}
+    </view>
+  </view>
+
+  <!-- Canvas 2D Scratchpad Overlay -->
+  <scratchpad-modal open="{{scratchOpen}}" bind:close="closeScratchpad" />
+
+  <!-- Compliant Textbook RAG Sheet -->
+  <rag-sheet open="{{ragOpen}}" question="{{currentQuestion}}" theme="{{theme}}" bind:close="closeRagSheet" />
+
+  <!-- Question Card Drawer Sheet -->
+  <view class="sheet-mask" wx:if="{{cardDrawerOpen}}" bindtap="closePopups">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sec-hd">
+        <text class="sec-title">答题卡（共 {{questions.length}} 题）</text>
+        <text class="sec-more" bindtap="closePopups">完成</text>
+      </view>
+      <scroll-view class="sheet-scroll" scroll-y="true">
+        <view class="card-grid">
+          <view
+            wx:for="{{cardItems}}"
+            wx:key="index"
+            class="card-dot tnum {{item.status}} {{item.current ? 'is-curr' : ''}} {{item.flagged ? 'is-flag' : ''}}"
+            data-idx="{{item.index}}"
+            bindtap="onJumpQuestion"
+          >{{item.index + 1}}</view>
+        </view>
+      </scroll-view>
+      <view class="btn-ios btn-full" bindtap="onFinishQuiz">立即交卷结算</view>
+    </view>
+  </view>
+
+  <!-- Errata Feedback Sheet (Offline Queue Ready) -->
+  <view class="sheet-mask" wx:if="{{reportOpen}}" bindtap="closePopups">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sec-hd">
+        <text class="sec-title">题库纠错回流</text>
+        <text class="sec-more" bindtap="closePopups">取消</text>
+      </view>
+      <view class="report-types">
+        <view
+          wx:for="{{reportTypes}}"
+          wx:key="key"
+          class="report-chip {{reportType === item.key ? 'active' : ''}}"
+          data-type="{{item.key}}"
+          bindtap="onSelectReportType"
+        >{{item.label}}</view>
+      </view>
+      <textarea
+        class="report-textarea"
+        placeholder="请简要说明错别字、答案争议或解析不清晰之处（断网将自动入队补传）…"
+        value="{{reportDetail}}"
+        maxlength="500"
+        bindinput="onReportDetailInput"
+      />
+      <view class="btn-ios btn-full" bindtap="onSubmitReport">提交纠错</view>
+    </view>
+  </view>
+</view>

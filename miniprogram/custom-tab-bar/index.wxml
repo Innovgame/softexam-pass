@@ -1,0 +1,37 @@
+<view class="tabbar-wrap {{theme === 'dark' ? 'theme-dark' : ''}}" wx:if="{{visible}}">
+  <view class="tabbar-pill lg-prominent">
+    <view
+      wx:for="{{list}}"
+      wx:key="pagePath"
+      class="tabbar-item {{selected === index ? 'active' : ''}}"
+      data-index="{{index}}"
+      data-path="{{item.pagePath}}"
+      bindtap="switchTab"
+    >
+      <!-- Pure geometric CSS/vector-grade icons (no emoji) -->
+      <view class="tab-ico tab-ico-{{item.icon}}">
+        <block wx:if="{{item.icon === 'rings'}}">
+          <view class="ico-ring-o"></view>
+          <view class="ico-ring-m"></view>
+          <view class="ico-ring-i"></view>
+        </block>
+        <block wx:elif="{{item.icon === 'grid'}}">
+          <view class="ico-grid-cell"></view>
+          <view class="ico-grid-cell"></view>
+          <view class="ico-grid-cell"></view>
+          <view class="ico-grid-cell"></view>
+        </block>
+        <block wx:elif="{{item.icon === 'monitor'}}">
+          <view class="ico-mon-screen"></view>
+          <view class="ico-mon-stand"></view>
+        </block>
+        <block wx:else>
+          <view class="ico-user-head"></view>
+          <view class="ico-user-body"></view>
+        </block>
+      </view>
+      <text class="tabbar-text">{{item.text}}</text>
+      <view wx:if="{{item.icon === 'user' && dueCount > 0}}" class="tab-badge tnum">{{dueCount > 99 ? '99+' : dueCount}}</view>
+    </view>
+  </view>
+</view>

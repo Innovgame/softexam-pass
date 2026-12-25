@@ -1,0 +1,36 @@
+.rings-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rings-canvas {
+  display: block;
+}
+
+.rings-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.rings-score {
+  font-size: 34rpx;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--rk-text-primary);
+}
+
+.rings-sub {
+  font-size: 18rpx;
+  font-weight: 700;
+  color: var(--rk-text-tertiary);
+  margin-top: 4rpx;
+}

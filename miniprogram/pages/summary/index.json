@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/index",
+    "fitness-rings": "/components/fitness-rings/index"
+  }
+}
