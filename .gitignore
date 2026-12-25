@@ -11,6 +11,11 @@ data/processed/
 data/packs/
 data/exports/
 *.json.gz
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
 
 # ==============================================================================
 # Secrets & Local Environment

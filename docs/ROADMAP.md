@@ -35,15 +35,15 @@
 
 ---
 
-## Step 2：FastAPI + PostgreSQL (`pgvector`) 服务端骨架
+## Step 2：FastAPI + PostgreSQL (`pgvector`) 服务端骨架（已完成）
 
 **目标**：在 `server/` 落地一库双用后端，打通教材 RAG 溯源、免发版题库热更新、游客合并登录、幂等离线同步与全年 365 天热力图接口。
 
 ### 交付物
-- [ ] FastAPI 工程骨架 + Alembic/SQL DDL 迁移脚本（`chapters`、`topics`、`questions`、`knowledge_chunks`、`user_question_progress`、`user_daily_activity`）
-- [ ] Docker Compose 本地一键启动 PostgreSQL 16 (`pgvector` + `pg_trgm`)
-- [ ] 教材/笔记切片入库与混合检索服务（`pgvector` HNSW + 关键词全文检索 + RRF 融合）
-- [ ] 核心 API 路由：
+- [x] FastAPI 工程骨架 + Alembic/SQL DDL 迁移脚本（`chapters`、`topics`、`questions`、`knowledge_chunks`、`user_question_progress`、`user_daily_activity`）
+- [x] Docker Compose 本地一键启动 PostgreSQL 16 (`pgvector` + `pg_trgm`)
+- [x] 教材/笔记切片入库与混合检索服务（`pgvector` HNSW + 关键词全文检索 + RRF 融合）
+- [x] 核心 API 路由：
   - `POST /api/v1/auth/wx-login`（游客进度原子合并）
   - `GET /api/v1/sync/manifest`（支持 `canary` / `production` 分流）
   - `POST /api/v1/progress/sync`（`client_event_id` 幂等去重） & `POST /api/v1/progress/reset-season`
@@ -53,9 +53,9 @@
   - `POST /api/v1/feedback/report`（题库纠错回流）
 
 ### 验收标准
-- [ ] `pytest` 集成测试覆盖全部核心接口契约与幂等合并场景
-- [ ] `GET /api/v1/sync/manifest` 响应体积 `< 3 KB`，`GET /api/v1/progress/heatmap` 整年数据压缩后 `< 3 KB`
-- [ ] `/api/v1/rag/explain` 命中缓存秒级返回且强制附带 `[1]` 原文出处元数据
+- [x] `pytest` 集成测试覆盖全部核心接口契约与幂等合并场景
+- [x] `GET /api/v1/sync/manifest` 响应体积 `< 3 KB`，`GET /api/v1/progress/heatmap` 整年数据压缩后 `< 3 KB`
+- [x] `/api/v1/rag/explain` 命中缓存秒级返回且强制附带 `[1]` 原文出处元数据
 
 ---
 

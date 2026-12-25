@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: softexam-pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-softexam}
+      POSTGRES_USER: ${POSTGRES_USER:-softexam}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-softexam}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./migrations/sql/001_pg16_schema.sql:/docker-entrypoint-initdb.d/001_pg16_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-softexam} -d ${POSTGRES_DB:-softexam}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: softexam-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-softexam}:${POSTGRES_PASSWORD:-softexam}@postgres:5432/${POSTGRES_DB:-softexam}
+      PACKS_DIR: /data/processed/packs
+      TEXTBOOK_OCR_CACHE_DIR: /data/processed/ocr_cache_textbook
+      WX_APPID: ${WX_APPID:-}
+      WX_SECRET: ${WX_SECRET:-}
+      ALLOW_DEV_LOGIN: ${ALLOW_DEV_LOGIN:-true}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-32bytes}
+      CANARY_OPENIDS: ${CANARY_OPENIDS:-dev_openid_canary}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-local}
+      EMBEDDING_API_BASE: ${EMBEDDING_API_BASE:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-v3}
+      LLM_PROVIDER: ${LLM_PROVIDER:-local}
+      LLM_API_BASE: ${LLM_API_BASE:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-qwen-plus}
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - ../data/processed:/data/processed
+
+volumes:
+  pgdata:
