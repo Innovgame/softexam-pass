@@ -1,4 +1,8 @@
 Component({
+  options: {
+    styleIsolation: 'apply-shared'
+  },
+
   data: {
     selected: 0,
     visible: true,

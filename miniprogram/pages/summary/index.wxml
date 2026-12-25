@@ -9,7 +9,7 @@
   <view class="rk-scroll-body">
     <!-- Large Title Header -->
     <view class="ios-header-row">
-      <view>
+      <view class="header-title-wrap">
         <view class="ios-date-sub tnum">距软设机考 {{daysLeft}} 天 · 上午 75 分 · 连签 {{currentStreak}} 天</view>
         <view class="ios-large-title">备考摘要</view>
       </view>
@@ -29,7 +29,7 @@
     <!-- Apple Fitness 3 Pass Rings Hero Card -->
     <view class="fitness-ring-card">
       <fitness-rings
-        size="{{122}}"
+        size="{{126}}"
         scorePct="{{fitness.scorePct}}"
         dailyPct="{{fitness.dailyPct}}"
         reviewPct="{{fitness.reviewPct}}"
@@ -79,9 +79,9 @@
       <view class="health-card bento-card" hover-class="ios-row-hover" bindtap="goEbbinghausReview">
         <view class="hc-head hc-warn">
           <text>待巩固错题</text>
-          <text class="chevron">›</text>
+          <view class="css-chevron"></view>
         </view>
-        <view class="hc-big tnum">{{dueReviewCount}}<text class="hc-unit"> 题</text></view>
+        <view class="hc-big tnum"><text>{{dueReviewCount}}</text><text class="hc-unit">题</text></view>
         <view class="mini-bars">
           <view class="mini-bar" style="height: 40%;"></view>
           <view class="mini-bar" style="height: 70%;"></view>
@@ -96,9 +96,9 @@
       <view class="health-card bento-card" hover-class="ios-row-hover" bindtap="openCompareSheet">
         <view class="hc-head hc-purple">
           <text>挖空对比卡</text>
-          <text class="chevron">›</text>
+          <view class="css-chevron"></view>
         </view>
-        <view class="hc-big tnum">4<text class="hc-unit"> 组</text></view>
+        <view class="hc-big tnum"><text>4</text><text class="hc-unit">组</text></view>
         <view class="bento-tags">
           <text class="badge badge-purple">CMM</text>
           <text class="badge badge-t2">两级映像</text>
@@ -169,7 +169,7 @@
               </view>
             </view>
           </view>
-          <text class="chevron">›</text>
+          <view class="css-chevron"></view>
         </view>
       </view>
     </block>
@@ -207,7 +207,7 @@
               <view class="topic-meta">练上午省 30 分钟顺延下午案例题节奏</view>
             </view>
           </view>
-          <text class="chevron">›</text>
+          <view class="css-chevron"></view>
         </view>
       </view>
     </block>

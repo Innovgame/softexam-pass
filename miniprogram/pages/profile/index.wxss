@@ -93,6 +93,8 @@
   display: flex;
   align-items: center;
   gap: 10rpx;
+  flex: 1;
+  min-width: 0;
 }
 
 .queue-dot {
@@ -107,7 +109,13 @@
 
 .queue-txt {
   font-size: 21rpx;
+  line-height: 1.35;
   color: var(--rk-text-secondary);
+}
+
+.queue-action {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .hm-divider {
@@ -153,23 +161,42 @@
   min-width: 0;
 }
 
+.row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ios-picker-row {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid var(--rk-border-hairline);
+}
+
+.ios-row-inner {
+  border-bottom: none;
+}
+
 .theme-row {
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .theme-pills {
   display: inline-flex;
-  gap: 6rpx;
+  align-items: center;
+  gap: 4rpx;
   background: var(--rk-bg-nested);
-  padding: 6rpx;
+  padding: 5rpx;
   border-radius: 9999rpx;
+  flex-shrink: 0;
 }
 
 .theme-pill {
-  padding: 8rpx 16rpx;
+  padding: 8rpx 14rpx;
   border-radius: 9999rpx;
   font-size: 20rpx;
   font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
   color: var(--rk-text-secondary);
 }
 

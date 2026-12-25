@@ -5,6 +5,11 @@
   gap: 12rpx;
 }
 
+.vocab-hd-left {
+  flex: 1;
+  min-width: 0;
+}
+
 .vocab-title {
   font-size: 28rpx;
   font-weight: 800;
@@ -21,8 +26,10 @@
 }
 
 .cat-row {
-  display: flex;
+  display: inline-flex;
+  align-items: center;
   gap: 12rpx;
+  padding-right: 16rpx;
 }
 
 .cat-chip {
@@ -84,6 +91,8 @@
   font-size: 46rpx;
   font-weight: 800;
   letter-spacing: -0.02em;
+  line-height: 1.24;
+  word-break: break-word;
   color: var(--rk-text-primary);
 }
 
@@ -149,6 +158,22 @@
   align-items: center;
   justify-content: space-between;
   gap: 12rpx;
+}
+
+.sop-hd-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.sop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+.sop-chevron {
+  border-color: var(--rk-brand-text);
 }
 
 .sop-body {

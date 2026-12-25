@@ -35,25 +35,19 @@
         <view class="user-info">
           <view class="user-name-row">
             <text class="user-name">{{auth.isLoggedIn && auth.user ? auth.user.nickname : '本地游客免登录态'}}</text>
-            <text class="badge {{auth.isLoggedIn ? 'badge-ok' : 'badge-t1'}}">
-              {{auth.isLoggedIn ? '已云同步' : '免登录'}}
-            </text>
+            <text class="badge {{auth.isLoggedIn ? 'badge-ok' : 'badge-t1'}}">{{auth.isLoggedIn ? '已云同步' : '免登录'}}</text>
           </view>
-          <text class="topic-meta">
-            {{auth.isLoggedIn ? '已绑定微信 OpenID 原子合并进度' : '所有刷题/热力图存本地 · 按需开启微信云端合并'}}
-          </text>
+          <view class="topic-meta">{{auth.isLoggedIn ? '已绑定微信 OpenID 原子合并进度' : '所有刷题/热力图存本地 · 按需开启微信云端合并'}}</view>
         </view>
       </view>
 
       <!-- Pending Offline Queue Indicator -->
       <view class="queue-strip">
         <view class="queue-left">
-          <text class="queue-dot {{pendingCounts.totalCount > 0 ? 'dot-warn' : 'dot-ok'}}"></text>
-          <text class="queue-txt tnum">
-            离线待补传队列：{{pendingCounts.syncCount}} 条记录 · {{pendingCounts.feedbackCount}} 条纠错
-          </text>
+          <view class="queue-dot {{pendingCounts.totalCount > 0 ? 'dot-warn' : 'dot-ok'}}"></view>
+          <text class="queue-txt tnum">离线待补传队列：{{pendingCounts.syncCount}} 条记录 · {{pendingCounts.feedbackCount}} 条纠错</text>
         </view>
-        <text class="sec-more" bindtap="onManualFlushQueue">{{flushingQueue ? '补传中…' : '立即补传'}}</text>
+        <text class="sec-more queue-action" bindtap="onManualFlushQueue">{{flushingQueue ? '补传中…' : '立即补传'}}</text>
       </view>
 
       <view class="hm-divider"></view>
@@ -99,12 +93,12 @@
       <view class="ios-row" hover-class="ios-row-hover" bindtap="goVocabPage">
         <view class="row-left">
           <view class="sq-ico" style="background: linear-gradient(145deg, #AF52DE, #7E22CE);">词</view>
-          <view>
+          <view class="row-text">
             <view class="topic-name">第 15 章专业英语闪卡</view>
             <view class="topic-meta">高频计算机专业词汇与 3 步答题 SOP</view>
           </view>
         </view>
-        <text class="chevron">›</text>
+        <view class="css-chevron"></view>
       </view>
     </view>
 
@@ -114,9 +108,9 @@
       <view class="ios-row theme-row">
         <view class="row-left">
           <view class="sq-ico" style="background: linear-gradient(145deg, #48484A, #2C2C2E);">夜</view>
-          <view>
+          <view class="row-text">
             <view class="topic-name">外观模式</view>
-            <view class="topic-meta">Porcelain Mist 浅色 / Fitness 纯黑 OLED</view>
+            <view class="topic-meta">浅色 / OLED 纯黑</view>
           </view>
         </view>
         <view class="theme-pills">
@@ -131,11 +125,11 @@
       </view>
 
       <!-- Target Exam Date Picker -->
-      <picker mode="date" value="{{settings.examTargetDate}}" start="2025-01-01" end="2030-12-31" bindchange="onDateChange">
-        <view class="ios-row" hover-class="ios-row-hover">
+      <picker class="ios-picker-row" mode="date" value="{{settings.examTargetDate}}" start="2025-01-01" end="2030-12-31" bindchange="onDateChange">
+        <view class="ios-row ios-row-inner" hover-class="ios-row-hover">
           <view class="row-left">
             <view class="sq-ico" style="background: linear-gradient(145deg, #007AFF, #0062CC);">期</view>
-            <view>
+            <view class="row-text">
               <view class="topic-name">目标考季日期</view>
               <view class="topic-meta">联动顶部距考倒计时与冲刺节奏</view>
             </view>
@@ -148,7 +142,7 @@
       <view class="ios-row" hover-class="ios-row-hover" bindtap="onToggleFontSize">
         <view class="row-left">
           <view class="sq-ico" style="background: linear-gradient(145deg, #636366, #3A3A3C);">Aa</view>
-          <view>
+          <view class="row-text">
             <view class="topic-name">刷题护眼字号</view>
             <view class="topic-meta">切换标准 30rpx / 大字 34rpx 题干排版</view>
           </view>
@@ -160,12 +154,12 @@
       <view class="ios-row" hover-class="ios-row-hover" bindtap="openResetSheet">
         <view class="row-left">
           <view class="sq-ico" style="background: linear-gradient(145deg, #FF9F0A, #D97706);">新</view>
-          <view>
+          <view class="row-text">
             <view class="topic-name">跨考季二战一键重置</view>
             <view class="topic-meta">归档旧考季快照，保留 15 章薄弱画像</view>
           </view>
         </view>
-        <text class="chevron">›</text>
+        <view class="css-chevron"></view>
       </view>
     </view>
   </view>

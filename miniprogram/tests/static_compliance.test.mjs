@@ -112,3 +112,44 @@ test('main package total size is well under 2 MB WeChat limit and all JS parses 
   assert.ok(totalBytes < 512 * 1024, `Expected lightweight main package < 512KB, got ${totalBytes}B`);
   assert.ok(totalBytes < 2 * 1024 * 1024, `Main package exceeded 2MB: ${totalBytes}B`);
 });
+
+test('WebView WXSS/WXML alignment guardrails: styleIsolation, :host, box-sizing, button v2 reset, no multiline <text>', () => {
+  const appWxss = fs.readFileSync(path.join(MP_ROOT, 'app.wxss'), 'utf-8');
+  assert.match(appWxss, /button:not\(\[size='mini'\]\)/, 'app.wxss must override WeChat style:v2 button:not([size="mini"]) width/margin');
+  assert.match(appWxss, /box-sizing:\s*border-box;/, 'app.wxss must set box-sizing: border-box');
+
+  const compDirs = [
+    'custom-tab-bar',
+    ...fs.readdirSync(path.join(MP_ROOT, 'components')).map((name) => path.join('components', name))
+  ];
+  for (const relDir of compDirs) {
+    const jsPath = path.join(MP_ROOT, relDir, 'index.js');
+    const wxssPath = path.join(MP_ROOT, relDir, 'index.wxss');
+    if (!fs.existsSync(jsPath)) continue;
+    const js = fs.readFileSync(jsPath, 'utf-8');
+    const wxss = fs.readFileSync(wxssPath, 'utf-8');
+    assert.match(js, /styleIsolation\s*:\s*['"]apply-shared['"]/, `${relDir}/index.js must set styleIsolation: 'apply-shared'`);
+    assert.match(wxss, /:host\s*\{/, `${relDir}/index.wxss must style :host to prevent flex/grid collapse`);
+    assert.match(wxss, /box-sizing:\s*border-box;/, `${relDir}/index.wxss must declare box-sizing: border-box`);
+  }
+
+  const allFiles = walkFiles(MP_ROOT, new Set(['tests', 'node_modules']));
+  for (const file of allFiles) {
+    if (file.endsWith('.wxss')) {
+      const wxss = fs.readFileSync(file, 'utf-8');
+      assert.ok(!/(^|[}\s,])\*\s*\{/.test(wxss), `${file} must not use unsupported WXSS wildcard * selector`);
+      assert.ok(!/\binset\s*:/.test(wxss), `${file} must avoid CSS inset shorthand for older WebView compatibility`);
+    }
+    if (file.endsWith('.wxml')) {
+      const wxml = fs.readFileSync(file, 'utf-8');
+      const re = /<text\b[^>]*>([\s\S]*?)<\/text>/g;
+      let m;
+      while ((m = re.exec(wxml))) {
+        assert.ok(
+          !m[1].includes('\n'),
+          `${file} contains multi-line <text> which renders extra blank lines in WeChat WebView: ${m[0].slice(0, 80)}`
+        );
+      }
+    }
+  }
+});

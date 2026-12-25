@@ -1,15 +1,32 @@
+const { getSafeAreaMetrics } = require('../../utils/safeArea');
+
 Component({
+  options: {
+    styleIsolation: 'apply-shared'
+  },
+
   properties: {
     open: { type: Boolean, value: false }
   },
 
   data: {
+    topOffsetPx: 88,
     penColor: '#007AFF',
     colors: [
       { name: '黑', value: '#111114' },
       { name: '蓝', value: '#007AFF' },
       { name: '红', value: '#FA114F' }
     ]
+  },
+
+  lifetimes: {
+    attached() {
+      const app = getApp();
+      const metrics = (app && app.globalData && app.globalData.safeArea) || getSafeAreaMetrics();
+      if (metrics && metrics.navTotalHeight) {
+        this.setData({ topOffsetPx: metrics.navTotalHeight });
+      }
+    }
   },
 
   observers: {

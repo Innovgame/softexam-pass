@@ -46,9 +46,7 @@
     <view class="health-card">
       <view class="hc-row-hd">
         <text class="hc-title-blue">240 分钟连考时间分配</text>
-        <text class="badge {{pmBonus >= 0 ? 'badge-ok' : 'badge-t1'}} tnum">
-          下午剩余 {{pmMinutes}}m{{pmBonus > 0 ? (' (挣回+' + pmBonus + 'm)') : ''}}
-        </text>
+        <text class="badge {{pmBonus >= 0 ? 'badge-ok' : 'badge-t1'}} tnum">下午剩余 {{pmMinutes}}m{{pmBonus > 0 ? (' (挣回+' + pmBonus + 'm)') : ''}}</text>
       </view>
 
       <view class="slider-row">
@@ -90,17 +88,15 @@
     <view class="health-card">
       <view class="hc-row-hd">
         <text class="sec-title">模考诊断报告</text>
-        <text class="badge {{latestReport.passed ? 'badge-ok' : 'badge-must'}} tnum">
-          {{latestReport.passed ? '已过 45 分线' : '未达 45 分线'}}
-        </text>
+        <text class="badge {{latestReport.passed ? 'badge-ok' : 'badge-must'}} tnum">{{latestReport.passed ? '已过 45 分线' : '未达 45 分线'}}</text>
       </view>
 
       <view class="diag-score-banner {{latestReport.passed ? 'pass-bg' : 'fail-bg'}}">
-        <view>
+        <view class="diag-left">
           <text class="diag-sub">{{latestReport.dateStr}} · 全真乱序模考</text>
           <view class="diag-score-val tnum">
             <text>{{latestReport.score}}</text>
-            <text class="diag-score-max"> / 75 分 ({{latestReport.score >= 45 ? ('+' + (latestReport.score - 45)) : (latestReport.score - 45)}})</text>
+            <text class="diag-score-max">/ 75 分 ({{latestReport.score >= 45 ? ('+' + (latestReport.score - 45)) : (latestReport.score - 45)}})</text>
           </view>
         </view>
         <view class="diag-right">
@@ -140,12 +136,12 @@
     <view class="health-card vocab-entry-card" hover-class="ios-row-hover" bindtap="goVocabPage">
       <view class="vocab-entry-left">
         <view class="sq-ico" style="background: linear-gradient(145deg, #AF52DE, #7E22CE);">EN</view>
-        <view>
+        <view class="vocab-entry-text">
           <view class="topic-name">第 15 章 · 专业英语 503 词闪卡 + 考场 SOP</view>
           <view class="topic-meta">3 条答题要领 + 3 步完形填空提速流程，4 分钟稳拿 5 分</view>
         </view>
       </view>
-      <text class="chevron">›</text>
+      <view class="css-chevron"></view>
     </view>
   </view>
 </view>

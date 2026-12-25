@@ -1,4 +1,4 @@
-<view class="scratch-overlay" wx:if="{{open}}" catchtouchmove="noop">
+<view class="scratch-overlay" wx:if="{{open}}" style="top: {{topOffsetPx}}px;" catchtouchmove="noop">
   <canvas
     type="2d"
     id="scratchCanvas"

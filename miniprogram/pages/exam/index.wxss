@@ -41,7 +41,7 @@
 .slider-row {
   display: flex;
   align-items: center;
-  gap: 14rpx;
+  gap: 18rpx;
 }
 
 .slider-lbl {
@@ -49,11 +49,13 @@
   font-weight: 700;
   color: var(--rk-text-primary);
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .time-slider {
   flex: 1;
-  margin: 0;
+  min-width: 0;
+  margin: 0 12rpx;
 }
 
 .time-bar {
@@ -71,6 +73,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .time-bonus {
@@ -78,6 +82,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .time-pm {
@@ -85,6 +91,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .time-ticks {
@@ -120,6 +128,11 @@
   background: var(--rk-danger-soft);
 }
 
+.diag-left {
+  flex: 1;
+  min-width: 0;
+}
+
 .diag-sub {
   font-size: 21rpx;
   font-weight: 700;
@@ -127,6 +140,10 @@
 }
 
 .diag-score-val {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6rpx;
   font-size: 52rpx;
   font-weight: 800;
   line-height: 1.1;
@@ -148,6 +165,7 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 8rpx;
+  flex-shrink: 0;
 }
 
 .diag-bonus {
@@ -241,4 +259,10 @@
   align-items: center;
   gap: 20rpx;
   flex: 1;
+  min-width: 0;
+}
+
+.vocab-entry-text {
+  flex: 1;
+  min-width: 0;
 }

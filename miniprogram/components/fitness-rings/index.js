@@ -57,12 +57,12 @@ Component({
       const cx = size / 2;
       const cy = size / 2;
       const dark = this.properties.theme === 'dark';
-      const lineWidth = Math.max(8, Math.round(size * 0.085));
-      const gap = Math.round(lineWidth + 3);
+      const lineWidth = Math.max(7, Math.round(size * 0.068));
+      const gap = Math.round(lineWidth + 2.5);
 
       const rings = [
         {
-          radius: cx - lineWidth / 2 - 4,
+          radius: cx - lineWidth / 2 - 3,
           pct: Math.max(0.03, Math.min(1, Number(this.properties.scorePct) || 0)),
           track: dark ? 'rgba(255, 55, 95, 0.24)' : 'rgba(250, 17, 79, 0.16)',
           startColor: dark ? '#FF375F' : '#FA114F',
@@ -70,7 +70,7 @@ Component({
           glow: dark ? 'rgba(255, 55, 95, 0.35)' : 'rgba(250, 17, 79, 0.22)'
         },
         {
-          radius: cx - lineWidth / 2 - 4 - gap,
+          radius: cx - lineWidth / 2 - 3 - gap,
           pct: Math.max(0.03, Math.min(1, Number(this.properties.dailyPct) || 0)),
           track: dark ? 'rgba(164, 255, 0, 0.20)' : 'rgba(40, 205, 65, 0.18)',
           startColor: dark ? '#30D158' : '#28CD41',
@@ -78,7 +78,7 @@ Component({
           glow: dark ? 'rgba(164, 255, 0, 0.28)' : 'rgba(40, 205, 65, 0.18)'
         },
         {
-          radius: cx - lineWidth / 2 - 4 - gap * 2,
+          radius: cx - lineWidth / 2 - 3 - gap * 2,
           pct: Math.max(0.03, Math.min(1, Number(this.properties.reviewPct) || 0)),
           track: dark ? 'rgba(0, 212, 255, 0.22)' : 'rgba(0, 163, 224, 0.16)',
           startColor: '#00A3E0',

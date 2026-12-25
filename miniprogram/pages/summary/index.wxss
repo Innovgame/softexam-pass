@@ -1,3 +1,8 @@
+.header-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
 .day0-banner {
   padding: 24rpx 26rpx;
   border-radius: var(--rk-radius-lg);
@@ -15,6 +20,7 @@
   align-items: flex-start;
   gap: 6rpx;
   flex: 1;
+  min-width: 0;
 }
 
 .day0-title {
@@ -66,10 +72,13 @@
 .rm-review { color: var(--ring-review); }
 
 .rm-val {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
   font-size: 34rpx;
   font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--rk-text-primary);
 }
 
@@ -83,10 +92,12 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20rpx;
+  align-items: stretch;
 }
 
 .bento-card {
   gap: 12rpx;
+  justify-content: space-between;
 }
 
 .hc-head {
@@ -101,6 +112,9 @@
 .hc-purple { color: var(--rk-purple-vivid); }
 
 .hc-big {
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
   font-size: 46rpx;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -175,10 +189,17 @@
 .kpi-green { color: var(--rk-success); }
 .kpi-warn { color: var(--rk-warning-vivid); }
 
+.today-card .today-title {
+  font-size: 34rpx;
+  line-height: 1.26;
+}
+
 .today-foot-txt {
   font-size: 22rpx;
   font-weight: 600;
   opacity: 0.92;
+  flex: 1;
+  min-width: 0;
 }
 
 .sprint-cta {

@@ -1,3 +1,14 @@
+:host {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+view,
+text {
+  box-sizing: border-box;
+}
+
 .tabbar-wrap {
   position: fixed;
   left: 32rpx;
@@ -43,13 +54,14 @@
 
 .tabbar-item {
   flex: 1;
+  min-width: 0;
   height: 100%;
   border-radius: 9999rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rpx;
+  gap: 6rpx;
   color: #52525B;
   position: relative;
 }
@@ -77,7 +89,7 @@
 .tab-badge {
   position: absolute;
   top: 6rpx;
-  right: 26rpx;
+  right: 22rpx;
   min-width: 30rpx;
   height: 30rpx;
   padding: 0 8rpx;
@@ -86,12 +98,13 @@
   color: #FFFFFF;
   font-size: 18rpx;
   font-weight: 800;
+  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Custom crisp geometric vector icons */
+/* Custom crisp geometric vector icons (all strictly box-sizing: border-box inside 40x40rpx) */
 .tab-ico {
   width: 40rpx;
   height: 40rpx;
@@ -99,12 +112,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .ico-ring-o {
   position: absolute;
-  width: 36rpx;
-  height: 36rpx;
+  width: 34rpx;
+  height: 34rpx;
   border-radius: 50%;
   border: 3.5rpx solid currentColor;
 }
@@ -126,8 +140,9 @@
 }
 
 .tab-ico-grid {
-  width: 34rpx;
-  height: 34rpx;
+  width: 40rpx;
+  height: 40rpx;
+  padding: 4rpx;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -138,31 +153,31 @@
   width: 14rpx;
   height: 14rpx;
   border-radius: 4rpx;
-  border: 3.2rpx solid currentColor;
+  border: 3rpx solid currentColor;
 }
 
 .tab-ico-monitor {
   flex-direction: column;
-  gap: 3rpx;
+  gap: 4rpx;
 }
 
 .ico-mon-screen {
-  width: 36rpx;
+  width: 34rpx;
   height: 24rpx;
   border-radius: 6rpx;
   border: 3.5rpx solid currentColor;
 }
 
 .ico-mon-stand {
-  width: 18rpx;
-  height: 4rpx;
+  width: 16rpx;
+  height: 3.5rpx;
   border-radius: 4rpx;
   background: currentColor;
 }
 
 .tab-ico-user {
   flex-direction: column;
-  gap: 4rpx;
+  gap: 3rpx;
 }
 
 .ico-user-head {

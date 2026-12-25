@@ -55,9 +55,12 @@ function getSafeAreaMetrics(wxApi) {
   const statusBarHeight = Number(windowInfo.statusBarHeight) || 20;
   const windowWidth = Number(windowInfo.windowWidth) || 375;
   const windowHeight = Number(windowInfo.windowHeight) || 667;
-  const gapTop = Math.max(4, menuButton.top - statusBarHeight);
-  const navContentHeight = Math.max(40, menuButton.height + gapTop * 2);
-  const navTotalHeight = statusBarHeight + navContentHeight;
+  const capsuleTop = Math.max(statusBarHeight, Number(menuButton.top) || (statusBarHeight + 4));
+  const capsuleHeight = Math.max(28, Number(menuButton.height) || 32);
+  const gapTop = Math.max(4, capsuleTop - statusBarHeight);
+  const navBottomGap = Math.max(8, gapTop);
+  const navContentHeight = Math.max(40, capsuleHeight + gapTop + navBottomGap);
+  const navTotalHeight = capsuleTop + capsuleHeight + navBottomGap;
   const rawRightClearance = windowWidth - menuButton.left + 8;
   const capsuleRightClearance = Math.max(MIN_CAPSULE_CLEARANCE_PX, Math.ceil(rawRightClearance));
   const safeBottom = windowInfo.safeArea && typeof windowInfo.safeArea.bottom === 'number'
@@ -68,8 +71,9 @@ function getSafeAreaMetrics(wxApi) {
     statusBarHeight,
     navContentHeight,
     navTotalHeight,
-    capsuleTop: menuButton.top,
-    capsuleHeight: menuButton.height,
+    navBottomGap,
+    capsuleTop,
+    capsuleHeight,
     capsuleWidth: menuButton.width,
     capsuleRightClearance,
     windowWidth,

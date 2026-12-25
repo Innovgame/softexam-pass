@@ -40,7 +40,7 @@
     </scroll-view>
 
     <!-- Sort Filter Chips (View-only filter; never mutates 1..15 chapter IDs) -->
-    <view class="chip-row">
+    <view class="sort-chip-row">
       <view
         wx:for="{{sortOptions}}"
         wx:key="key"
@@ -72,7 +72,9 @@
               <view class="mastery-fill" style="width: {{item.mastery}}%; background: {{item.masteryColor}};"></view>
             </view>
           </view>
-          <text class="expand-arrow">{{expandedMap[item.chapterId] ? '⌄' : '›'}}</text>
+          <view class="expand-arrow">
+            <view class="css-chevron {{expandedMap[item.chapterId] ? 'down' : ''}}"></view>
+          </view>
         </view>
 
         <!-- Expanded Micro-Topics & Actions -->
@@ -122,7 +124,7 @@
 
               <view class="topic-item-actions">
                 <view
-                  class="btn-ghost"
+                  class="btn-ghost topic-cheat-btn"
                   data-title="{{tp.name}}"
                   data-sheet="{{tp.cheatSheet}}"
                   data-chapter="{{item.chapterId}}"
@@ -157,9 +159,7 @@
         <text class="sec-more" bindtap="closeSheets">完成</text>
       </view>
       <view class="search-src-row">
-        <text class="badge {{searchResult.source === 'online' ? 'badge-ok' : 'badge-t2'}}">
-          {{searchResult.source === 'online' ? '服务端混合检索 (pgvector+RRF)' : '离线本地极速检索'}}
-        </text>
+        <text class="badge {{searchResult.source === 'online' ? 'badge-ok' : 'badge-t2'}}">{{searchResult.source === 'online' ? '服务端混合检索 (pgvector+RRF)' : '离线本地极速检索'}}</text>
       </view>
 
       <scroll-view class="sheet-scroll" scroll-y="true">

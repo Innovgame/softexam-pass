@@ -15,7 +15,9 @@ Component({
 
   data: {
     statusBarHeight: 44,
-    navContentHeight: 44,
+    capsuleTop: 48,
+    capsuleHeight: 32,
+    navBottomGap: 8,
     navTotalHeight: 88,
     capsuleRightClearance: 96
   },
@@ -26,7 +28,9 @@ Component({
       const metrics = (app && app.globalData && app.globalData.safeArea) || getSafeAreaMetrics();
       this.setData({
         statusBarHeight: metrics.statusBarHeight,
-        navContentHeight: metrics.navContentHeight,
+        capsuleTop: metrics.capsuleTop,
+        capsuleHeight: metrics.capsuleHeight,
+        navBottomGap: metrics.navBottomGap || 8,
         navTotalHeight: metrics.navTotalHeight,
         capsuleRightClearance: metrics.capsuleRightClearance
       });

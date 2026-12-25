@@ -29,9 +29,11 @@
 
 .search-input {
   flex: 1;
+  min-width: 0;
   font-size: 25rpx;
   color: var(--rk-text-primary);
   height: 52rpx;
+  line-height: 52rpx;
 }
 
 .search-placeholder {
@@ -48,6 +50,8 @@
   align-items: center;
   justify-content: center;
   font-size: 26rpx;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .search-go-btn {
@@ -61,10 +65,18 @@
 }
 
 .chip-row {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 12rpx;
   flex-wrap: nowrap;
+  padding-right: 16rpx;
+}
+
+.sort-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
 }
 
 .chip {
@@ -123,25 +135,32 @@
   font-size: 28rpx;
   font-weight: 800;
   color: var(--rk-text-primary);
+  flex: 1;
+  min-width: 0;
 }
 
 .chapter-meta-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12rpx;
   margin-top: 6rpx;
 }
 
 .chapter-mastery-num {
   font-size: 22rpx;
   font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .expand-arrow {
-  font-size: 32rpx;
-  color: var(--rk-text-tertiary);
-  width: 30rpx;
-  text-align: center;
+  width: 32rpx;
+  height: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .chapter-body {
@@ -186,7 +205,18 @@
   display: flex;
   align-items: center;
   gap: 10rpx;
-  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.topic-item-left .topic-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.topic-cheat-btn {
+  background: var(--rk-bg-card);
+  border: 1px solid var(--rk-border-hairline);
 }
 
 .grp-pills {

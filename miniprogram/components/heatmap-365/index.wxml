@@ -17,13 +17,13 @@
 
   <view class="hm-outer">
     <view class="hm-days">
-      <text class="hm-day-lbl">一</text>
-      <text class="hm-day-lbl"></text>
-      <text class="hm-day-lbl">三</text>
-      <text class="hm-day-lbl"></text>
-      <text class="hm-day-lbl">五</text>
-      <text class="hm-day-lbl"></text>
-      <text class="hm-day-lbl">日</text>
+      <view class="hm-day-lbl">一</view>
+      <view class="hm-day-lbl"></view>
+      <view class="hm-day-lbl">三</view>
+      <view class="hm-day-lbl"></view>
+      <view class="hm-day-lbl">五</view>
+      <view class="hm-day-lbl"></view>
+      <view class="hm-day-lbl">日</view>
     </view>
 
     <scroll-view
@@ -40,7 +40,7 @@
           wx:key="weekIndex"
           class="hm-week-col"
         >
-          <text class="hm-month-lbl">{{item.monthLabel}}</text>
+          <view class="hm-month-lbl">{{item.monthLabel}}</view>
           <view class="hm-week-cells">
             <view
               wx:for="{{item.cells}}"
@@ -59,7 +59,7 @@
 
   <view class="hm-foot">
     <view class="hm-foot-hint">
-      <text>← 左右滑动查全年 · </text>
+      <text>← 左右滑动查全年 ·</text>
       <view class="hm-mock-dot"></view>
       <text>模考金框日 ({{heatmap.mockDaysCount || 0}})</text>
     </view>
@@ -79,8 +79,6 @@
       <text class="hm-detail-title tnum">{{detailTitle}}</text>
       <text class="hm-detail-sub tnum">{{detailSub}}</text>
     </view>
-    <view class="badge tnum {{selectedCell.isMock ? 'badge-t1' : (selectedCell.solved > 0 ? 'badge-ok' : 'badge-know')}}">
-      {{detailTag}}
-    </view>
+    <view class="badge tnum {{selectedCell.isMock ? 'badge-t1' : (selectedCell.solved > 0 ? 'badge-ok' : 'badge-know')}}">{{detailTag}}</view>
   </view>
 </view>

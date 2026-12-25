@@ -1,6 +1,18 @@
+:host {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+view,
+text,
+canvas {
+  box-sizing: border-box;
+}
+
 .scratch-overlay {
   position: fixed;
-  top: 172rpx;
+  top: 88px;
   left: 0;
   right: 0;
   bottom: calc(156rpx + env(safe-area-inset-bottom));
@@ -24,6 +36,7 @@
   gap: 14rpx;
   padding: 12rpx 22rpx;
   border-radius: 9999rpx;
+  white-space: nowrap;
   background: rgba(17, 17, 20, 0.90);
   color: #FFFFFF;
   box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.35);
@@ -60,6 +73,9 @@
   background: rgba(255, 255, 255, 0.18);
   font-size: 22rpx;
   font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: #FFFFFF;
 }
 

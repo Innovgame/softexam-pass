@@ -1,3 +1,14 @@
+:host {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+view,
+text {
+  box-sizing: border-box;
+}
+
 .nav-shell {
   width: 100%;
   flex-shrink: 0;
@@ -50,7 +61,8 @@
 .nav-seg {
   display: inline-flex;
   align-items: center;
-  padding: 6rpx;
+  height: 64rpx;
+  padding: 5rpx;
   border-radius: 9999rpx;
   background: var(--lg-regular-bg);
   border: 1px solid var(--lg-rim);
@@ -58,10 +70,16 @@
 }
 
 .nav-seg-btn {
-  padding: 10rpx 22rpx;
+  height: 52rpx;
+  padding: 0 22rpx;
   border-radius: 9999rpx;
   font-size: 22rpx;
   font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
   color: var(--rk-text-secondary);
 }
 
@@ -80,6 +98,7 @@
 .nav-title {
   font-size: 30rpx;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--rk-text-primary);
   overflow: hidden;
   text-overflow: ellipsis;

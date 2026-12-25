@@ -1,9 +1,9 @@
 <view class="nav-shell {{theme === 'dark' ? 'theme-dark' : ''}}" style="height: {{navTotalHeight}}px;">
   <view
     class="nav-fixed"
-    style="padding-top: {{statusBarHeight}}px; height: {{navTotalHeight}}px; padding-right: {{capsuleRightClearance}}px;"
+    style="padding-top: {{capsuleTop}}px; padding-bottom: {{navBottomGap}}px; height: {{navTotalHeight}}px; padding-right: {{capsuleRightClearance}}px;"
   >
-    <view class="nav-inner" style="height: {{navContentHeight}}px;">
+    <view class="nav-inner" style="height: {{capsuleHeight}}px;">
       <!-- Back button for subpages -->
       <view wx:if="{{showBack}}" class="nav-back lg-surface" bindtap="onTapBack">
         <view class="nav-back-arrow"></view>

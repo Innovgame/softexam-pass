@@ -5,7 +5,7 @@
     <!-- Mastery Header Card -->
     <view class="health-card">
       <view class="vocab-hd-row">
-        <view>
+        <view class="vocab-hd-left">
           <text class="vocab-title">计算机专业英语 · 固定 5 分</text>
           <view class="topic-meta tnum">已熟记 {{masteredCount}} / {{totalCount}} 词（{{masteryPct}}%）</view>
         </view>
@@ -34,9 +34,7 @@
       <view class="flashcard-face {{flipped ? 'is-flipped' : ''}}">
         <view class="fc-top-row">
           <text class="badge badge-purple">{{currentCard.category}}</text>
-          <text class="badge {{currentStatus === 'easy' ? 'badge-ok' : (currentStatus === 'hard' ? 'badge-must' : 'badge-know')}}">
-            {{currentStatus === 'easy' ? '已熟记' : (currentStatus === 'hard' ? '待复习' : '未标记')}}
-          </text>
+          <text class="badge {{currentStatus === 'easy' ? 'badge-ok' : (currentStatus === 'hard' ? 'badge-must' : 'badge-know')}}">{{currentStatus === 'easy' ? '已熟记' : (currentStatus === 'hard' ? '待复习' : '未标记')}}</text>
         </view>
 
         <view class="fc-center">
@@ -64,11 +62,14 @@
     <!-- Collapsible 3 Exam SOP Tips & 3 Reading Steps -->
     <view class="health-card">
       <view class="sop-hd" bindtap="onToggleSop">
-        <view>
+        <view class="sop-hd-left">
           <text class="sec-title">考场专业英语 5 分 SOP 指南</text>
           <view class="topic-meta">3 条答题要领 + 3 步完形填空提速流程</view>
         </view>
-        <text class="sec-more">{{sopExpanded ? '收起 ⌃' : '展开 ⌄'}}</text>
+        <view class="sop-toggle">
+          <text class="sec-more">{{sopExpanded ? '收起' : '展开'}}</text>
+          <view class="css-chevron sop-chevron {{sopExpanded ? 'up' : 'down'}}"></view>
+        </view>
       </view>
 
       <view wx:if="{{sopExpanded}}" class="sop-body">

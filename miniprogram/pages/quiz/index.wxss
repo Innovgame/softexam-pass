@@ -190,6 +190,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16rpx;
+  align-items: stretch;
 }
 
 .opt-btn {
@@ -200,19 +201,23 @@
   background: var(--rk-bg-nested);
   display: flex;
   align-items: center;
-  gap: 18rpx;
+  gap: 16rpx;
 }
 
 .opt-list.grid-2x2 .opt-btn {
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
-  min-height: 148rpx;
+  justify-content: flex-start;
+  gap: 14rpx;
+  min-height: 152rpx;
+  padding: 20rpx;
 }
 
 .opt-head {
+  width: 100%;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10rpx;
   flex-shrink: 0;
 }
@@ -225,6 +230,7 @@
   color: var(--rk-text-primary);
   font-size: 23rpx;
   font-weight: 800;
+  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -236,7 +242,15 @@
   line-height: 1.45;
   color: var(--rk-text-primary);
   flex: 1;
+  min-width: 0;
   word-break: break-word;
+}
+
+.opt-list.grid-2x2 .opt-text {
+  flex: initial;
+  width: 100%;
+  font-size: 24rpx;
+  line-height: 1.48;
 }
 
 .opt-btn.is-selected {
@@ -312,7 +326,7 @@
   bottom: calc(24rpx + env(safe-area-inset-bottom));
   height: 112rpx;
   border-radius: 9999rpx;
-  padding: 0 18rpx;
+  padding: 10rpx 14rpx;
   z-index: 500;
   display: flex;
   align-items: center;
@@ -321,14 +335,17 @@
 }
 
 .dock-btn {
+  flex: 1;
+  min-width: 0;
+  height: 86rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10rpx 14rpx;
+  padding: 6rpx 4rpx;
   border-radius: 9999rpx;
   color: var(--rk-text-secondary);
-  gap: 2rpx;
+  gap: 4rpx;
 }
 
 .dock-btn.active-tool {
@@ -346,19 +363,26 @@
 }
 
 .dock-sym {
+  height: 32rpx;
+  line-height: 32rpx;
   font-size: 26rpx;
   font-weight: 800;
-  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .dock-lbl {
   font-size: 18rpx;
   font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
 .dock-next-btn {
   padding: 16rpx 26rpx;
   font-size: 24rpx;
+  margin-left: 6rpx;
 }
 
 /* Settlement Summary */
