@@ -11,6 +11,7 @@
 | `etl/` | Python PDF 解析、结构化清洗、查重去重、WebP 切图与分章静态包构建 |
 | `design-system/` | iOS 26 Liquid Glass × Apple Health/Fitness 设计令牌、交互原型与后端架构契约 |
 | `docs/` | 分步路线图 (`ROADMAP.md`) 与本地原始资料映射 (`DATA-SOURCES.md`) |
+| `scripts/` | 测试门禁与微信小程序体验版发布脚本 (`release-miniprogram.sh`) |
 
 ## 硬性工程约束（Guardrails）
 
@@ -21,6 +22,11 @@
    - 冷启动强制进入**游客免登录模式**直接可用；仅在用户主动开启云同步时静默 `wx.login` 并原子合并本地进度。
 4. **不可变业务主键 `question_uid`**：所有做题记录、错题本、标疑 Flag 与估分均绑定 `question_uid`；题库热更新与勘误只修订内容或状态，绝不破坏用户历史进度。
 5. **仓库零版权/零密钥污染**：所有原始 `.pdf`、清洗产物（`data/raw/`、`data/processed/`）、`.env` 密钥与用户隐私数据严禁入 Git，ETL 统一通过 `.env` 的 `RAW_DATA_DIR` 只读引用本地资料。
+6. **小程序标准 WebView 样式对齐铁律与发版门禁**：
+   - WXML 内 `<text>` 标签及 `white-space: pre*` 节点**严禁**出现首尾换行缩进（微信 WebView 会将 `\n` 渲染为空行撑畸胶囊或错行）；
+   - 全部自定义组件（含 `custom-tab-bar`）必须声明 `styleIsolation: 'apply-shared'`、`:host` 布局规则及显式 `box-sizing: border-box`；禁止 WXSS 通配符 `*` 与旧 WebView 不兼容的 `inset:` 简写；
+   - `app.json` 开启 `"style": "v2"` 时，必须以 `button:not([size='mini'])` 覆盖默认 `184px` 宽度与居中外边距；自定义顶栏须直接对齐 `capsuleTop` / `capsuleHeight`；
+   - 任何 UI 改动在上传体验版前，必须通过 `node --test miniprogram/tests/*.test.mjs` 并在微信开发者工具模拟器完成**浅色 + OLED 深色双主题截图核验**，统一通过 `scripts/release-miniprogram.sh` 上传（详规见 `design-system/MASTER.md` 第 08 节）。
 
 ## 上下文指针（按任务分支按需加载）
 

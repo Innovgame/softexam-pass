@@ -220,4 +220,7 @@ test('safeArea guarantees >= 96px right capsule clearance even on narrow devices
   });
   assert.ok(m.capsuleRightClearance >= MIN_CAPSULE_CLEARANCE_PX);
   assert.ok(m.navTotalHeight >= 60);
+  assert.equal(m.capsuleTop, 24);
+  assert.equal(m.capsuleHeight, 32);
+  assert.equal(m.navTotalHeight, m.capsuleTop + m.capsuleHeight + m.navBottomGap);
 });

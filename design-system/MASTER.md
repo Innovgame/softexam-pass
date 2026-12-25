@@ -134,3 +134,25 @@
 
 - **微信渲染引擎约束**：`miniprogram/app.json` 严格保持原生微信小程序**标准 WebView 渲染（明确禁止配置 `renderer: "skyline"`，因 Skyline 渲染不稳定）**；样式层直接引入 [tokens.css](./tokens.css)，自动获得 `@supports not (backdrop-filter: blur(1px))` 实底高对比降级。
 - **架构与热更新细节**：详见 [backend-rag-architecture.md](./backend-rag-architecture.md)（FastAPI + PostgreSQL `pgvector` 一库双用 + `user_daily_activity` 全年热力表 + 左右分屏校对/Canary 灰度发布台 + 微信无开放 AI 聊天框合规策略 + 游客免登录先用后同步 + 地铁断网离线队列）。
+
+---
+
+## 08 · 微信小程序标准 WebView 样式防坑手册与发版前自检清单
+
+> 以下守则沉淀自 `v0.1.0 → v0.1.1` 真机与模拟器实测排障，已与 `miniprogram/tests/static_compliance.test.mjs` 自动化合规守门测试绑定。
+
+### 8.1 高发对齐坑对照表（禁止写法 vs 推荐写法）
+
+| 问题根因 | 常见现象 | 禁止写法 | 规范写法 |
+|---|---|---|---|
+| **多行 `<text>` 换行渲染** | 徽标被撑成高圆块、同行绿点与文字上下错行 | `<text class="badge">\n  {{label}}\n</text>` | `<text class="badge">{{label}}</text>`（单行零首尾换行） |
+| **`white-space: pre*` 模板缩进** | 代码块上方多空行、首行莫名右移 8 格 | `<view class="quiz-code">\n  {{code}}\n</view>` | `<view class="quiz-code">{{code}}</view>` |
+| **组件样式隔离与盒模型缺失** | 边框撑爆图标（如底栏 2×2 格子下溢压字）、Flex 子组件宽度塌陷、暗黑变量不生效 | 组件未设 `styleIsolation`，WXSS 无 `:host` / 无 `box-sizing: border-box` | `options: { styleIsolation: 'apply-shared' }` + `:host { display: block; width: 100%; box-sizing: border-box; }` + 组件内显式声明 `box-sizing: border-box` |
+| **微信 `"style": "v2"` `<button>` 污染** | `<button class="btn-ios btn-full">` 强行变成 `184px` 宽并居中偏移 | 仅重置 `button { margin: 0; }`（权重 `(0,0,1)` 低于微信内置 `button:not([size='mini'])`） | 在 `app.wxss` 覆盖 `button, button:not([size='mini'])` 与 `button:not([size='mini']).btn-full`，并清除 `button::after { border: none; }` |
+| **自定义顶栏未锁胶囊坐标** | 左侧返回钮/分段器相对右上角微信胶囊偏上或偏下 | 用 `statusBarHeight + 估算高度` 垂直居中 | 以 `capsuleTop` 作 `padding-top`、`capsuleHeight` 作 `.nav-inner` 高度，实现 0px 误差水平齐平 |
+| **特殊字符箭头 / 嵌套同底按钮 / 控件碰撞** | `›` 与 `⌄` 基线高低不一、`--rk-bg-nested` 上放同底 `.btn-ghost` 隐身、`<slider>` 滑块压住左侧文字、Canvas 三环内弧压文字 | 直接写 `⌄`、`slider` 零外边距、`inset: 0` 简写 | 统一用纯 CSS `.css-chevron`、嵌套卡片内次按钮改用 `--rk-bg-card + hairline`、`slider` 留足左右 `margin`、用 `top/right/bottom/left: 0` 替代 `inset: 0`、三环内孔直径预留 `≥ 1.35×` 中心文案宽度 |
+
+### 8.2 UI 改动发版前强制自检清单
+1. **静态合规与回归守门**：运行 `node --test miniprogram/tests/*.test.mjs` 全部通过（覆盖 Skyline 禁令、组件隔离、`:host`、`box-sizing`、`v2` 按钮重置、顶栏胶囊绑定、零多行 `<text>` 与零 `pre*` 缩进换行）。
+2. **双主题模拟器可视化验收**：在微信开发者工具模拟器中分别切换 **浅色（Health Luminous）** 与 **深色（Fitness OLED）**，逐页核查 6 个页面（含 `quiz` 单列 & `2×2` 公式题）的顶栏胶囊齐平度、底栏安全留白、热力图行列齐平度与按钮对比度。
+3. **门禁式上传体验版**：统一通过 `./scripts/release-miniprogram.sh <版本号> "<更新说明>"` 上传，脚本会在上传前自动执行全量测试与 Git 工作区洁净检查。

@@ -133,6 +133,10 @@ test('WebView WXSS/WXML alignment guardrails: styleIsolation, :host, box-sizing,
     assert.match(wxss, /box-sizing:\s*border-box;/, `${relDir}/index.wxss must declare box-sizing: border-box`);
   }
 
+  const navBarWxml = fs.readFileSync(path.join(MP_ROOT, 'components/nav-bar/index.wxml'), 'utf-8');
+  assert.match(navBarWxml, /padding-top:\s*\{\{capsuleTop\}\}px/, 'nav-bar must align top directly to capsuleTop');
+  assert.match(navBarWxml, /height:\s*\{\{capsuleHeight\}\}px/, 'nav-bar inner row must match capsuleHeight');
+
   const allFiles = walkFiles(MP_ROOT, new Set(['tests', 'node_modules']));
   for (const file of allFiles) {
     if (file.endsWith('.wxss')) {
@@ -149,6 +153,28 @@ test('WebView WXSS/WXML alignment guardrails: styleIsolation, :host, box-sizing,
           !m[1].includes('\n'),
           `${file} contains multi-line <text> which renders extra blank lines in WeChat WebView: ${m[0].slice(0, 80)}`
         );
+      }
+
+      // Check paired .wxss for classes with white-space: pre / pre-wrap — their WXML tags must not wrap with leading/trailing newlines
+      const pairedWxss = file.replace(/\.wxml$/, '.wxss');
+      if (fs.existsSync(pairedWxss)) {
+        const wxss = fs.readFileSync(pairedWxss, 'utf-8');
+        const preClasses = [];
+        const ruleRe = /\.([a-zA-Z0-9_-]+)[^{]*\{[^}]*white-space\s*:\s*pre(?:-[a-z]+)?\s*;/g;
+        let rm;
+        while ((rm = ruleRe.exec(wxss))) {
+          preClasses.push(rm[1]);
+        }
+        for (const cls of preClasses) {
+          const tagRe = new RegExp(`<([a-zA-Z0-9-]+)\\b[^>]*class="[^"]*\\b${cls}\\b[^"]*"[^>]*>([\\s\\S]*?)<\\/\\1>`, 'g');
+          let tm;
+          while ((tm = tagRe.exec(wxml))) {
+            assert.ok(
+              !/^\s*\n|\n\s*$/.test(tm[2]),
+              `${file} has leading/trailing newline inside white-space:pre* element .${cls}: ${tm[0].slice(0, 80)}`
+            );
+          }
+        }
       }
     }
   }
