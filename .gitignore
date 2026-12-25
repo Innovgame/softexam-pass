@@ -1,0 +1,63 @@
+# ==============================================================================
+# Copyrighted / Large Local Data (NEVER commit raw PDFs or processed datasets)
+# ==============================================================================
+*.pdf
+*.PDF
+*.epub
+*.docx
+*.xlsx
+data/raw/
+data/processed/
+data/packs/
+data/exports/
+*.json.gz
+
+# ==============================================================================
+# Secrets & Local Environment
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# ==============================================================================
+# Python (ETL & FastAPI Server)
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# ==============================================================================
+# Node / WeChat Mini Program DevTools
+# ==============================================================================
+node_modules/
+miniprogram/miniprogram_npm/
+miniprogram/project.private.config.json
+project.private.config.json
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==============================================================================
+# OS / IDE Artifacts
+# ==============================================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
