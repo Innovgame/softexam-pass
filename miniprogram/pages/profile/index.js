@@ -20,6 +20,7 @@ Page({
     showResetSheet: false,
     resetting: false,
     showShareSheet: false,
+    notifications: [],
     themeOptions: [
       { key: 'system', label: '跟随' },
       { key: 'light', label: '浅色' },
@@ -82,6 +83,18 @@ Page({
 
     const hm = await appStore.getHeatmapData(this.data.heatmapYear);
     this.setData({ heatmap: hm });
+
+    // Silently load unread errata-fix thank-you notifications when logged in & online
+    const notifs = await appStore.getUnreadNotifications();
+    this.setData({ notifications: notifs });
+  },
+
+  async onDismissNotification(e) {
+    const id = e.currentTarget.dataset.id;
+    if (!id) return;
+    const remaining = (this.data.notifications || []).filter((n) => String(n.id) !== String(id));
+    this.setData({ notifications: remaining });
+    await appStore.markNotificationRead(id);
   },
 
   async onHeatmapYearChange(e) {

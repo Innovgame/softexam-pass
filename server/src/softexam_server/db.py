@@ -102,9 +102,35 @@ def init_database(engine: Engine) -> int:
 
     Base.metadata.create_all(bind=engine)
 
-    if engine.dialect.name == "postgresql":
-        # Ensure PG16 HNSW + GIN + tsvector indexes exist when initialized directly via ORM
+    # Idempotent lightweight schema upgrades for pre-existing local SQLite or PG databases
+    if engine.dialect.name == "sqlite":
         with engine.begin() as conn:
+            sq_cols = {
+                row[1] for row in conn.execute(text("PRAGMA table_info(subscribe_quotas)")).all()
+            }
+            if "last_sent_at" not in sq_cols:
+                conn.execute(text("ALTER TABLE subscribe_quotas ADD COLUMN last_sent_at DATETIME"))
+            fb_cols = {
+                row[1] for row in conn.execute(text("PRAGMA table_info(feedback_reports)")).all()
+            }
+            if "resolution_note" not in fb_cols:
+                conn.execute(text("ALTER TABLE feedback_reports ADD COLUMN resolution_note TEXT"))
+
+    if engine.dialect.name == "postgresql":
+        # Ensure PG16 HNSW + GIN + tsvector indexes & Step 4 columns exist when initialized directly
+        with engine.begin() as conn:
+            conn.execute(
+                text(
+                    "ALTER TABLE subscribe_quotas "
+                    "ADD COLUMN IF NOT EXISTS last_sent_at TIMESTAMPTZ"
+                )
+            )
+            conn.execute(
+                text(
+                    "ALTER TABLE feedback_reports "
+                    "ADD COLUMN IF NOT EXISTS resolution_note TEXT"
+                )
+            )
             conn.execute(
                 text(
                     "ALTER TABLE knowledge_chunks "

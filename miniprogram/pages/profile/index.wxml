@@ -12,6 +12,22 @@
       </view>
     </view>
 
+    <!-- Errata Resolved Thank-You Notification Banner (logged-in & online only) -->
+    <view class="notif-stack" wx:if="{{notifications.length > 0}}">
+      <view
+        class="notif-banner"
+        wx:for="{{notifications}}"
+        wx:key="id"
+      >
+        <view class="notif-dot"></view>
+        <view class="notif-body">
+          <view class="notif-title">{{item.title}}</view>
+          <view class="notif-msg">{{item.message}}</view>
+        </view>
+        <text class="notif-ack" data-id="{{item.id}}" bindtap="onDismissNotification">知道了</text>
+      </view>
+    </view>
+
     <!-- User / Guest Status Card + Embedded 365-Day GitHub Heatmap -->
     <view class="health-card">
       <view class="user-card-top">

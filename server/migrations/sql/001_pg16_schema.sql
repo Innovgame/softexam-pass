@@ -185,22 +185,40 @@ CREATE TABLE IF NOT EXISTS feedback_reports (
     detail              TEXT NOT NULL,
     suggested_answer    VARCHAR(32),
     status              VARCHAR(24) NOT NULL DEFAULT 'pending',
+    resolution_note     TEXT,
     created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     resolved_at         TIMESTAMPTZ
 );
 CREATE INDEX IF NOT EXISTS idx_feedback_status ON feedback_reports(status, created_at DESC);
 
--- 13. 微信一次性订阅消息授权配额表
+-- 13. 用户站内致谢/热更通知表
+CREATE TABLE IF NOT EXISTS user_notifications (
+    id                  BIGSERIAL PRIMARY KEY,
+    user_id             VARCHAR(64) NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    notif_type          VARCHAR(32) NOT NULL DEFAULT 'errata_resolved',
+    title               VARCHAR(128) NOT NULL,
+    message             TEXT NOT NULL,
+    question_uid        VARCHAR(64),
+    feedback_id         BIGINT,
+    is_read             BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    read_at             TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS idx_user_notif_user_read
+    ON user_notifications(user_id, is_read, created_at DESC);
+
+-- 14. 微信一次性订阅消息授权配额表（含每日防重发时间戳）
 CREATE TABLE IF NOT EXISTS subscribe_quotas (
     user_id             VARCHAR(64) NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     template_id         VARCHAR(128) NOT NULL,
     remaining_count     INT NOT NULL DEFAULT 0,
     last_authorized_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    last_sent_at        TIMESTAMPTZ,
     updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     PRIMARY KEY (user_id, template_id)
 );
 
--- 14. 灰度与生产发布记录表（canary / production / rollback）
+-- 15. 灰度与生产发布记录表（canary / production / rollback）
 CREATE TABLE IF NOT EXISTS publish_releases (
     id                  BIGSERIAL PRIMARY KEY,
     channel             VARCHAR(24) NOT NULL,      -- 'canary' | 'production'

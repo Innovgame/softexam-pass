@@ -313,3 +313,170 @@ class NotifySubscribeResponse(BaseModel):
     template_id: str
     remaining_count: int
     last_authorized_at: datetime
+
+
+# ==============================================================================
+# User Notifications (/api/v1/notifications)
+# ==============================================================================
+
+
+class UserNotificationDTO(BaseModel):
+    id: int
+    notif_type: str
+    title: str
+    message: str
+    question_uid: str | None = None
+    feedback_id: int | None = None
+    is_read: bool
+    created_at: datetime
+    read_at: datetime | None = None
+
+
+class UserNotificationsResponse(BaseModel):
+    unread_count: int
+    items: list[UserNotificationDTO] = Field(default_factory=list)
+
+
+# ==============================================================================
+# Admin Proofing, Import, Publish/Rollback & Feedback Resolution (/api/v1/admin/*)
+# ==============================================================================
+
+
+class AdminQuestionDTO(BaseModel):
+    uid: str
+    chapter_id: int
+    chapter_name: str
+    topic_name: str
+    importance: str
+    source_name: str
+    exam_session: str | None = None
+    exam_no: int | None = None
+    is_multi_blank: bool = False
+    grid2x2: bool = False
+    shared_stem: str
+    code_block: str | None = None
+    diagram_urls: list[str] = Field(default_factory=list)
+    analysis_image_urls: list[str] = Field(default_factory=list)
+    source_pages: list[int] = Field(default_factory=list)
+    sub_questions: list[dict[str, Any]] = Field(default_factory=list)
+    quality_flags: list[str] = Field(default_factory=list)
+    status: str
+    version: int
+    updated_at: datetime
+
+
+class AdminQuestionListResponse(BaseModel):
+    total: int
+    page: int
+    page_size: int
+    status_counts: dict[str, int] = Field(default_factory=dict)
+    items: list[AdminQuestionDTO] = Field(default_factory=list)
+
+
+class AdminQuestionPatchRequest(BaseModel):
+    topic_name: str | None = Field(default=None, max_length=128)
+    importance: str | None = Field(default=None, max_length=16)
+    exam_session: str | None = Field(default=None, max_length=32)
+    exam_no: int | None = Field(default=None, ge=1, le=200)
+    is_multi_blank: bool | None = None
+    grid2x2: bool | None = None
+    shared_stem: str | None = None
+    code_block: str | None = None
+    sub_questions: list[dict[str, Any]] | None = None
+    quality_flags: list[str] | None = None
+    status: Literal["draft", "published", "archived"] | None = None
+
+
+class AdminImportDuplicateHit(BaseModel):
+    incoming_index: int
+    matched_uid: str
+    reason: Literal["exact_stem_hash", "vector_similarity"]
+    similarity: float
+    stem_excerpt: str
+
+
+class AdminImportResponse(BaseModel):
+    received_count: int
+    imported_count: int
+    published_count: int
+    draft_count: int
+    exact_duplicate_count: int
+    suspected_duplicate_count: int
+    imported_uids: list[str] = Field(default_factory=list)
+    exact_duplicates: list[AdminImportDuplicateHit] = Field(default_factory=list)
+    suspected_duplicates: list[AdminImportDuplicateHit] = Field(default_factory=list)
+
+
+class AdminPublishRequest(BaseModel):
+    mode: Literal["canary", "production", "rollback"]
+    target_version: str | None = Field(default=None, max_length=32)
+    release_notes: str = Field(default="", max_length=500)
+    min_client_version: str = Field(default="1.0.0", max_length=32)
+    channel: Literal["production", "canary"] = "production"
+
+
+class AdminPublishResponse(BaseModel):
+    mode: Literal["canary", "production", "rollback"]
+    channel: Literal["production", "canary"]
+    global_version: str
+    previous_version: str | None = None
+    chapter_count: int
+    total_published_questions: int
+    manifest_bytes: int
+    retained_snapshots: list[str] = Field(default_factory=list)
+    elapsed_ms: float
+    manifest: SyncManifestResponse
+
+
+class AdminReleaseItemDTO(BaseModel):
+    id: int
+    channel: str
+    global_version: str
+    min_client_version: str
+    release_notes: str
+    chapter_count: int
+    is_active: bool
+    has_disk_snapshot: bool
+    created_at: datetime
+
+
+class AdminReleasesResponse(BaseModel):
+    active_production_version: str | None = None
+    active_canary_version: str | None = None
+    retained_disk_snapshots: list[str] = Field(default_factory=list)
+    releases: list[AdminReleaseItemDTO] = Field(default_factory=list)
+
+
+class AdminFeedbackItemDTO(BaseModel):
+    id: int
+    user_id: str | None = None
+    question_uid: str
+    chapter_id: int | None = None
+    topic_name: str = ""
+    stem_excerpt: str = ""
+    report_type: str
+    detail: str
+    suggested_answer: str | None = None
+    status: str
+    resolution_note: str | None = None
+    created_at: datetime
+    resolved_at: datetime | None = None
+
+
+class AdminFeedbackListResponse(BaseModel):
+    total: int
+    pending_count: int
+    items: list[AdminFeedbackItemDTO] = Field(default_factory=list)
+
+
+class AdminFeedbackResolveRequest(BaseModel):
+    status: Literal["resolved", "dismissed"] = "resolved"
+    resolution_note: str = Field(default="", max_length=500)
+    notify_user: bool = True
+    custom_message: str | None = Field(default=None, max_length=500)
+
+
+class AdminFeedbackResolveResponse(BaseModel):
+    report: AdminFeedbackItemDTO
+    notification_sent: bool
+    notification_id: int | None = None

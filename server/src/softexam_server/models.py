@@ -309,10 +309,33 @@ class FeedbackReport(Base):
     detail: Mapped[str] = mapped_column(Text, nullable=False)
     suggested_answer: Mapped[str | None] = mapped_column(String(32), nullable=True)
     status: Mapped[str] = mapped_column(String(24), nullable=False, default="pending")
+    resolution_note: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=utcnow
     )
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class UserNotification(Base):
+    """Lightweight user notifications (errata resolved thank-you & hot-update notices)."""
+
+    __tablename__ = "user_notifications"
+    __table_args__ = (Index("idx_user_notif_user_read", "user_id", "is_read", "created_at"),)
+
+    id: Mapped[int] = mapped_column(BigIntPK, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    notif_type: Mapped[str] = mapped_column(String(32), nullable=False, default="errata_resolved")
+    title: Mapped[str] = mapped_column(String(128), nullable=False)
+    message: Mapped[str] = mapped_column(Text, nullable=False)
+    question_uid: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    feedback_id: Mapped[int | None] = mapped_column(BigIntPK, nullable=True)
+    is_read: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class SubscribeQuota(Base):
@@ -327,6 +350,9 @@ class SubscribeQuota(Base):
     remaining_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     last_authorized_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=utcnow
+    )
+    last_sent_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow

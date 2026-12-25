@@ -155,6 +155,18 @@ function postNotifySubscribe(payload) {
   return request({ method: 'POST', path: '/api/v1/notify/subscribe', data: payload });
 }
 
+function getNotifications(unreadOnly) {
+  const qs = unreadOnly === false ? '?unread_only=false' : '?unread_only=true';
+  return request({ method: 'GET', path: `/api/v1/notifications${qs}` });
+}
+
+function postNotificationRead(notificationId) {
+  return request({
+    method: 'POST',
+    path: `/api/v1/notifications/${encodeURIComponent(notificationId)}/read`
+  });
+}
+
 module.exports = {
   setRequester,
   request,
@@ -167,5 +179,7 @@ module.exports = {
   postRagExplain,
   getUnifiedSearch,
   postFeedbackReport,
-  postNotifySubscribe
+  postNotifySubscribe,
+  getNotifications,
+  postNotificationRead
 };

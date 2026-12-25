@@ -121,6 +121,18 @@ class ServerSettings:
     llm_model: str
     app_host: str
     app_port: int
+    raw_data_dir: Path = Path("/Users/recholee/Documents/GitHub/ruankao")
+    admin_api_key: str = "dev-admin-key-change-me"
+    wx_subscribe_template_id: str = ""
+    wx_miniprogram_state: str = "formal"
+
+    @property
+    def assets_dir(self) -> Path:
+        return self.packs_dir.parent / "assets"
+
+    @property
+    def releases_dir(self) -> Path:
+        return self.packs_dir / "releases"
 
     @property
     def resolved_database_url(self) -> str:
@@ -185,6 +197,13 @@ def load_settings(*, reload_env: bool = False) -> ServerSettings:
         ),
         server_dir,
     )
+    raw_data_dir = _resolve_path(
+        os.getenv(
+            "RAW_DATA_DIR",
+            "/Users/recholee/Documents/GitHub/ruankao",
+        ),
+        server_dir,
+    )
 
     canary_raw = os.getenv("CANARY_OPENIDS", "dev_openid_canary,test_canary_openid")
     canary_set = frozenset(x.strip() for x in canary_raw.split(",") if x.strip())
@@ -213,6 +232,10 @@ def load_settings(*, reload_env: bool = False) -> ServerSettings:
         llm_model=os.getenv("LLM_MODEL", "qwen-plus").strip(),
         app_host=os.getenv("APP_HOST", "0.0.0.0"),
         app_port=int(os.getenv("APP_PORT", "8000")),
+        raw_data_dir=raw_data_dir,
+        admin_api_key=os.getenv("ADMIN_API_KEY", "dev-admin-key-change-me").strip(),
+        wx_subscribe_template_id=os.getenv("WX_SUBSCRIBE_TEMPLATE_ID", "").strip(),
+        wx_miniprogram_state=os.getenv("WX_MINIPROGRAM_STATE", "formal").strip() or "formal",
     )
 
 

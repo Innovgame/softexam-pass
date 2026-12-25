@@ -14,6 +14,7 @@ from softexam_server.db import DatabaseManager, init_database
 from softexam_server.ingest.notes_pdf import ingest_merged_notes
 from softexam_server.ingest.packs import import_packs_directory
 from softexam_server.ingest.textbook_pdf import ingest_textbook
+from softexam_server.jobs.reminders import run_ebbinghaus_reminders
 from softexam_server.rag.embeddings import build_embedding_provider
 
 
@@ -73,6 +74,35 @@ def build_parser() -> argparse.ArgumentParser:
         help="Maximum total pages to process (distributed evenly across selected chapters)",
     )
     p_tb.add_argument("--dpi", type=int, default=200, help="Render DPI for scanned pages")
+    p_tb.add_argument(
+        "--batch-size",
+        type=int,
+        default=16,
+        help="Pages per Vision OCR batch (default 16, cached per batch for safe resume)",
+    )
+
+    p_rem = sub.add_parser(
+        "send-reminders",
+        help="Daily 20:00 Ebbinghaus WeChat subscription recall job (defaults to --dry-run)",
+    )
+    p_rem.add_argument(
+        "--dry-run",
+        action="store_true",
+        default=True,
+        help="Safe preview mode (default): list candidates without calling WeChat or decrementing quota",
+    )
+    p_rem.add_argument(
+        "--live",
+        action="store_true",
+        default=False,
+        help="Actually call WeChat subscribe/send API and decrement quotas (requires WX_APPID/WX_SECRET)",
+    )
+    p_rem.add_argument(
+        "--template-id",
+        type=str,
+        default=None,
+        help="Optional override for WX_SUBSCRIBE_TEMPLATE_ID",
+    )
 
     p_serve = sub.add_parser("serve", help="Run Uvicorn FastAPI development server")
     p_serve.add_argument("--host", type=str, default=None)
@@ -141,6 +171,17 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 0
 
+        if args.command == "send-reminders":
+            with db_manager.SessionLocal() as session:
+                report = run_ebbinghaus_reminders(
+                    session,
+                    settings,
+                    live=bool(args.live),
+                    template_id_override=args.template_id,
+                )
+            print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+            return 0
+
         embedder = build_embedding_provider(settings)
 
         if args.command == "ingest-notes":
@@ -179,6 +220,7 @@ def main(argv: list[str] | None = None) -> int:
                     textbook_chapters=tb_chapters,
                     max_pages=args.max_pages,
                     dpi=args.dpi,
+                    batch_size=args.batch_size,
                 )
             print(
                 json.dumps(

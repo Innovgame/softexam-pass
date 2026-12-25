@@ -926,6 +926,37 @@ async function getHeatmapData(mode) {
   });
 }
 
+/**
+ * Fetch unread errata-fix thank-you notifications for logged-in users.
+ * Silently returns an empty list for guests or when offline.
+ */
+async function getUnreadNotifications() {
+  const auth = storage.getAuthSession();
+  if (!auth || !auth.isLoggedIn || !auth.accessToken) {
+    return [];
+  }
+  try {
+    const resp = await api.getNotifications(true);
+    const data = resp.data || {};
+    return Array.isArray(data.items) ? data.items : [];
+  } catch (_err) {
+    return [];
+  }
+}
+
+async function markNotificationRead(notificationId) {
+  const auth = storage.getAuthSession();
+  if (!auth || !auth.isLoggedIn || !auth.accessToken) {
+    return false;
+  }
+  try {
+    await api.postNotificationRead(notificationId);
+    return true;
+  } catch (_err) {
+    return false;
+  }
+}
+
 module.exports = {
   ensureInitialized,
   getChapterQuestions,
@@ -947,6 +978,8 @@ module.exports = {
   submitErrataReport,
   requestReviewSubscription,
   getHeatmapData,
+  getUnreadNotifications,
+  markNotificationRead,
   hotUpdate,
   syncQueue,
   storage,

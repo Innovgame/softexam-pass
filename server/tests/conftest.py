@@ -256,6 +256,9 @@ def test_env(tmp_path: Path):
         llm_model="grounded-template-v1",
         app_host="127.0.0.1",
         app_port=8000,
+        raw_data_dir=tmp_path / "raw_pdfs",
+        admin_api_key="test-admin-secret",
+        wx_subscribe_template_id="tpl_ebbinghaus_review",
     )
 
     embedder = LocalDeterministicEmbeddingProvider(dim=1024)

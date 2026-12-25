@@ -1,3 +1,53 @@
+.notif-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.notif-banner {
+  padding: 18rpx 22rpx;
+  border-radius: 26rpx;
+  background: var(--rk-success-soft, rgba(48, 209, 88, 0.12));
+  border: 1px solid var(--rk-success, #30D158);
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.notif-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: var(--rk-success, #30D158);
+  flex-shrink: 0;
+}
+
+.notif-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.notif-title {
+  font-size: 24rpx;
+  font-weight: 800;
+  color: var(--rk-text-primary);
+}
+
+.notif-msg {
+  font-size: 21rpx;
+  line-height: 1.45;
+  color: var(--rk-text-secondary);
+  margin-top: 4rpx;
+}
+
+.notif-ack {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: var(--rk-brand-text);
+  padding: 8rpx 14rpx;
+  flex-shrink: 0;
+}
+
 .user-card-top {
   display: flex;
   align-items: center;

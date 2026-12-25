@@ -116,7 +116,8 @@ let inputs = try JSONDecoder().decode([InputItem].self, from: rawData)
 
 var outputs = Array<ResultOut?>(repeating: nil, count: inputs.count)
 let lock = NSLock()
-let semaphore = DispatchSemaphore(value: 4)
+let maxWorkers = max(4, min(8, ProcessInfo.processInfo.activeProcessorCount))
+let semaphore = DispatchSemaphore(value: maxWorkers)
 
 DispatchQueue.concurrentPerform(iterations: inputs.count) { idx in
     semaphore.wait()
@@ -224,6 +225,9 @@ class TextbookVisionOCR:
 
     def _prepare_png(self, img_bytes: bytes, dest: Path) -> None:
         with Image.open(io.BytesIO(img_bytes)) as img:
+            if img.format == "PNG" and img.mode == "RGB" and img.width >= self.upscale_min_width:
+                dest.write_bytes(img_bytes)
+                return
             if img.mode != "RGB":
                 img = img.convert("RGB")
             if img.width < self.upscale_min_width:

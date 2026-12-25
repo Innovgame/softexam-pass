@@ -52,7 +52,8 @@ softexam-pass/
 │   └── backend-rag-architecture.md # 服务端 DDL、RAG 管线与热更新协议
 └── docs/
     ├── ROADMAP.md             # 分步实施蓝图与验收门禁（Step 0 ~ Step 4）
-    └── DATA-SOURCES.md        # 本地只读原始资料库映射与边界规范
+    ├── DATA-SOURCES.md        # 本地只读原始资料库映射与边界规范
+    └── RELEASE-CHECKLIST.md   # 生产部署、微信提审合规自查与真机 60fps 核对清单
 ```
 
 ---
@@ -73,10 +74,10 @@ softexam-pass/
 详细交付项与验收标准见 [docs/ROADMAP.md](docs/ROADMAP.md)：
 
 - **Step 0**（已完成）：初始化 Monorepo 骨架、`AGENTS.md`、修订版 Liquid Glass（标准 WebView）设计系统与项目文档
-- **Step 1**：Python ETL 清洗管线（首发跑通 `4 数据库` + `15 专业英语` + `10 软件工程`）
-- **Step 2**：FastAPI + PostgreSQL (`pgvector`) 服务端骨架与核心 API
-- **Step 3**：原生微信小程序（标准 WebView）4-Tab 核心体验与离线热更新闭环
-- **Step 4**：左右分屏 PDF 校对台、Canary 灰度/回滚、全量 15 章入库与微信真机提审
+- **Step 1**（已完成）：Python ETL 清洗管线（现已全量跑通 `1→15` 全部 15 章语雀 PDF）
+- **Step 2**（已完成）：FastAPI + PostgreSQL (`pgvector`) 服务端骨架、核心 API 与 687 页官方教材 + 128 页笔记 RAG 管线
+- **Step 3**（已完成）：原生微信小程序（标准 WebView）4-Tab 核心体验与离线热更新闭环
+- **Step 4**（工程收官 · 待填入正式 AppID 提审）：左右分屏 PDF 校对发布台（`/admin`）、`Canary → Production → Rollback` 5 版快照保留、纠错致谢通知、每日 20:00 艾宾浩斯订阅提醒与 [docs/RELEASE-CHECKLIST.md](docs/RELEASE-CHECKLIST.md) 提审自查清单
 
 ---
 

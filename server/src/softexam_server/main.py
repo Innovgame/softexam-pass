@@ -13,7 +13,18 @@ from softexam_server import __version__
 from softexam_server.config import ServerSettings, get_settings
 from softexam_server.db import DatabaseManager, init_database
 from softexam_server.rag.embeddings import EmbeddingProvider, build_embedding_provider
-from softexam_server.routers import auth, feedback, health, notify, progress, rag, search, sync
+from softexam_server.routers import (
+    admin,
+    auth,
+    feedback,
+    health,
+    notifications,
+    notify,
+    progress,
+    rag,
+    search,
+    sync,
+)
 
 
 def create_app(
@@ -63,6 +74,9 @@ def create_app(
     app.include_router(search.router)
     app.include_router(feedback.router)
     app.include_router(notify.router)
+    app.include_router(notifications.router)
+    app.include_router(admin.router)
+    app.include_router(admin.ui_router)
 
     return app
 

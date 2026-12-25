@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from collections.abc import Generator
+import hmac
 
-from fastapi import Depends, HTTPException, Request, status
+from fastapi import Depends, Header, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
@@ -61,3 +62,26 @@ def get_current_user(user: User | None = Depends(get_optional_user)) -> User:
             detail="Authentication required (Bearer JWT)",
         )
     return user
+
+
+def require_admin(
+    x_admin_key: str | None = Header(default=None, alias="X-Admin-Key"),
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    settings: ServerSettings = Depends(get_app_settings),
+) -> str:
+    """Require valid ADMIN_API_KEY via X-Admin-Key header or Authorization: Bearer <key>."""
+    expected = (settings.admin_api_key or "").strip()
+    if not expected:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Admin API key is not configured on server",
+        )
+    provided = (x_admin_key or "").strip()
+    if not provided and credentials is not None:
+        provided = (credentials.credentials or "").strip()
+    if not provided or not hmac.compare_digest(provided, expected):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or missing Admin API key (provide X-Admin-Key or Bearer token)",
+        )
+    return "admin"

@@ -206,6 +206,47 @@ test('client API contracts match Step 2 FastAPI routes and schemas', async () =>
       };
     }
 
+    if (req.url.includes('/api/v1/notifications') && req.method === 'GET') {
+      assert.equal(req.header.Authorization, 'Bearer jwt_test_token_123');
+      return {
+        statusCode: 200,
+        header: {},
+        data: {
+          unread_count: 1,
+          items: [
+            {
+              id: 7,
+              notif_type: 'errata_resolved',
+              title: '题库纠错已采纳并修复',
+              message: '你反馈的题目（第52题）已修正并热更新，感谢共建软考通关！',
+              question_uid: 'q_ch04_starter_3schema',
+              feedback_id: 99,
+              is_read: false,
+              created_at: '2026-12-25T08:00:00Z',
+              read_at: null
+            }
+          ]
+        }
+      };
+    }
+
+    if (req.url.endsWith('/api/v1/notifications/7/read') && req.method === 'POST') {
+      assert.equal(req.header.Authorization, 'Bearer jwt_test_token_123');
+      return {
+        statusCode: 200,
+        header: {},
+        data: {
+          id: 7,
+          notif_type: 'errata_resolved',
+          title: '题库纠错已采纳并修复',
+          message: '你反馈的题目（第52题）已修正并热更新，感谢共建软考通关！',
+          is_read: true,
+          created_at: '2026-12-25T08:00:00Z',
+          read_at: '2026-12-25T08:05:00Z'
+        }
+      };
+    }
+
     throw new Error(`Unexpected API URL: ${req.url}`);
   });
 
@@ -256,12 +297,21 @@ test('client API contracts match Step 2 FastAPI routes and schemas', async () =>
   assert.equal(storage.getWeakProfile()['4'].weakness_score, 52.5);
   assert.deepEqual(storage.getProgressMap(), {});
 
+  // 6b. Errata-fix thank-you notifications fetch & mark read
+  const notifs = await appStore.getUnreadNotifications();
+  assert.equal(notifs.length, 1);
+  assert.equal(notifs[0].id, 7);
+  const readOk = await appStore.markNotificationRead(7);
+  assert.equal(readOk, true);
+
   // 7. Offline fallback check (simulate network failure)
   api.setRequester(async () => {
     const e = new Error('offline');
     e.isNetworkError = true;
     throw e;
   });
+  const offlineNotifs = await appStore.getUnreadNotifications();
+  assert.deepEqual(offlineNotifs, []);
   const offlineSearch = await appStore.unifiedSearch('三级模式');
   assert.equal(offlineSearch.source, 'offline');
   assert.ok(offlineSearch.questions.length >= 1);

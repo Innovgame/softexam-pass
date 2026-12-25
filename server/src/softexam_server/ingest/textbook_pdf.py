@@ -224,6 +224,7 @@ def ingest_textbook(
     textbook_chapters: list[int] | None = None,
     max_pages: int | None = None,
     dpi: int = 200,
+    batch_size: int = 16,
     ocr_backend: OCRBackend | None = None,
 ) -> TextbookIngestStats:
     """Slice textbook via PDF TOC, run resumable Vision OCR, chunk, embed, and upsert to DB."""
@@ -232,6 +233,7 @@ def ingest_textbook(
 
     doc = pymupdf.open(str(pdf_path))
     stats = TextbookIngestStats()
+    page_texts: dict[int, str] = {}
 
     try:
         toc = doc.get_toc()
@@ -247,50 +249,51 @@ def ingest_textbook(
         if not pages:
             return stats
 
-        # Render selected scanned pages to PNG bytes keyed by SHA-256 for resumable OCR
         zoom = dpi / 72.0
         matrix = pymupdf.Matrix(zoom, zoom)
-        page_items: dict[str, bytes] = {}
-        key_to_pages: dict[str, list[TextbookPageMeta]] = {}
+        backend: OCRBackend = ocr_backend or TextbookVisionOCR(
+            cache_dir=ocr_cache_dir, batch_size=max(1, batch_size)
+        )
+        stride = max(1, batch_size)
+        total_batches = (len(pages) + stride - 1) // stride
 
-        for pm in pages:
-            page = doc[pm.page_no - 1]
-            # Prefer embedded text layer if present (e.g. non-scanned PDF or test PDF)
-            embedded = page.get_text("text").strip()
-            if len(embedded) >= 80:
-                key = f"text_p{pm.page_no}"
-                key_to_pages.setdefault(key, []).append(pm)
-                page_items[key] = embedded.encode("utf-8")
-                continue
+        # Stream pages in bounded batches so full 687-page OCR stays low-memory and resumable
+        for b_idx, start in enumerate(range(0, len(pages), stride), start=1):
+            batch_pages = pages[start : start + stride]
+            ocr_inputs: dict[str, bytes] = {}
+            hash_to_pages: dict[str, list[TextbookPageMeta]] = {}
 
-            pix = page.get_pixmap(matrix=matrix, alpha=False)
-            png_bytes = pix.tobytes("png")
-            img_hash = hashlib.sha256(png_bytes).hexdigest()
-            key_to_pages.setdefault(img_hash, []).append(pm)
-            page_items.setdefault(img_hash, png_bytes)
+            for pm in batch_pages:
+                page = doc[pm.page_no - 1]
+                embedded = page.get_text("text").strip()
+                if len(embedded) >= 80:
+                    page_texts[pm.page_no] = embedded
+                    continue
+                pix = page.get_pixmap(matrix=matrix, alpha=False)
+                png_bytes = pix.tobytes("png")
+                img_hash = hashlib.sha256(png_bytes).hexdigest()
+                hash_to_pages.setdefault(img_hash, []).append(pm)
+                ocr_inputs.setdefault(img_hash, png_bytes)
+
+            if ocr_inputs:
+                ocr_results = backend.recognize_batch(ocr_inputs)
+                if isinstance(backend, TextbookVisionOCR):
+                    stats.ocr_cache_hits += backend.last_cache_hits
+                    stats.ocr_cache_misses += backend.last_cache_misses
+                for key, res in ocr_results.items():
+                    for pm in hash_to_pages[key]:
+                        page_texts[pm.page_no] = res.full_text
+                        stats.pages_ocr_processed += 1
+
+            if total_batches > 1 and (b_idx == 1 or b_idx == total_batches or b_idx % 5 == 0):
+                print(
+                    f"[textbook-ocr] batch {b_idx}/{total_batches} "
+                    f"(pages {batch_pages[0].page_no}-{batch_pages[-1].page_no}, "
+                    f"hits={stats.ocr_cache_hits}, misses={stats.ocr_cache_misses})",
+                    flush=True,
+                )
     finally:
         doc.close()
-
-    # Separate embedded-text pages from scanned image pages needing OCR
-    ocr_inputs: dict[str, bytes] = {}
-    page_texts: dict[int, str] = {}
-    for key, data in page_items.items():
-        if key.startswith("text_p"):
-            for pm in key_to_pages[key]:
-                page_texts[pm.page_no] = data.decode("utf-8")
-        else:
-            ocr_inputs[key] = data
-
-    if ocr_inputs:
-        backend: OCRBackend = ocr_backend or TextbookVisionOCR(cache_dir=ocr_cache_dir)
-        ocr_results = backend.recognize_batch(ocr_inputs)
-        if isinstance(backend, TextbookVisionOCR):
-            stats.ocr_cache_hits = backend.last_cache_hits
-            stats.ocr_cache_misses = backend.last_cache_misses
-        for key, res in ocr_results.items():
-            for pm in key_to_pages[key]:
-                page_texts[pm.page_no] = res.full_text
-                stats.pages_ocr_processed += 1
 
     # Chunk and embed all recognized pages
     chunk_rows: list[tuple[str, TextbookPageMeta, str, str]] = []
