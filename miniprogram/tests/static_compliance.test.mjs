@@ -38,10 +38,10 @@ test('app.json and all page/component JSONs strictly forbid Skyline and glass-ea
   }
 });
 
-test('project.config.json uses touristappid and valid miniprogramRoot', () => {
+test('project.config.json uses valid appid and miniprogramRoot', () => {
   const cfgPath = path.join(MP_ROOT, 'project.config.json');
   const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf-8'));
-  assert.equal(cfg.appid, 'touristappid');
+  assert.match(cfg.appid, /^(touristappid|wx[0-9a-f]{16})$/);
   assert.equal(cfg.compileType, 'miniprogram');
   assert.equal(cfg.miniprogramRoot, './');
   assert.equal(cfg.setting.es6, true);

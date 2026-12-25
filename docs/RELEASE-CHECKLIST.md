@@ -20,10 +20,10 @@
 
 ## 二、切换正式 AppID 与小程序后台配置（人工操作）
 
-代码默认使用通用 `touristappid` 以便开源协作与开发者工具免配置预览。正式提审前请执行以下 5 步：
+`miniprogram/project.config.json` 已绑定正式 AppID `wxb15341f6cd7ed9fb`（开源复用者可替换为自己的 AppID）。正式提审前请依次核对以下 5 步：
 
-1. **替换正式 AppID**：
-   - 修改 `miniprogram/project.config.json` 中的 `"appid": "touristappid"` 为微信公众平台分配的正式 `wx...` AppID（或在开发者工具「详情 → 基本信息」切换）。
+1. **确认正式 AppID（已完成）**：
+   - `miniprogram/project.config.json` 已更新为 `"appid": "wxb15341f6cd7ed9fb"`。
 2. **配置生产 API 地址**：
    - 将 `miniprogram/services/config.js` 中的 `DEFAULT_API_BASE_URL` 指向已备案的 HTTPS 域名（如 `https://api.your-domain.com`）。
    - 将 `DEFAULT_SUBSCRIBE_TEMPLATE_ID` 替换为微信公众平台申请的「学习计划 / 错题复习提醒」一次性订阅消息模板 ID。

@@ -16,7 +16,7 @@
 ### 1. 导入项目
 1. 打开 **微信开发者工具** → 选择「导入项目」。
 2. **项目目录** 选择本仓库下的 `miniprogram/` 目录（内含 `project.config.json`）。
-3. **AppID**：默认已配置为通用测试号 `"appid": "touristappid"`，可直接预览与体验完整离线学习闭环。
+3. **AppID**：当前已配置为正式 AppID `"wxb15341f6cd7ed9fb"`（开源二次开发可替换为自己的 AppID 或 `"touristappid"` 离线预览）。
 4. 在开发者工具右上角「详情 → 本地设置」中，勾选 **「不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书」**，以便本地联调 FastAPI 后端。
 
 ### 2. 连接本地 FastAPI 服务端（Step 2）
@@ -31,7 +31,7 @@
 
 ### 3. 替换为正式微信小程序 AppID（提审上线前）
 申请到正式小程序 AppID 后，仅需修改以下 2 处：
-1. 编辑 `miniprogram/project.config.json`：将 `"appid": "touristappid"` 替换为正式 AppID（如 `"wx1234567890abcdef"`）。
+1. 编辑 `miniprogram/project.config.json`：将 `"appid"` 替换为你的正式 AppID（当前默认已绑定 `"wxb15341f6cd7ed9fb"`）。
 2. 在 `server/.env` 中同步配置 `WX_APPID`、`WX_SECRET`，并将 `ALLOW_DEV_LOGIN=false`；同时在微信公众平台配置 `request` 合法域名及订阅消息模板 ID（更新 `miniprogram/services/config.js` 的 `DEFAULT_SUBSCRIBE_TEMPLATE_ID`）。
 
 ## 目录结构
