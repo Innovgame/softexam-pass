@@ -17,21 +17,21 @@
 
 ---
 
-## Step 1：Python ETL 清洗管线（P0 三章首发验证）
+## Step 1：Python ETL 清洗管线（P0 三章首发验证 · 已完成）
 
 **目标**：在 `etl/` 建立可重复执行的 PDF 解析、结构化抽取、查重校验与静态包构建流水线，率先跑通 `4 数据库`（含单选 + 一材多问 + 公式题）、`15 计算机专业英语`（词表 + SOP）与 `10 软件工程`（最大体量章节）。
 
 ### 交付物
-- [ ] `etl/` Python 工程初始化（`pyproject.toml`、`.env.example`、只读读取 `RAW_DATA_DIR`）
-- [ ] 题库 Canonical JSON Schema（兼容单选题、一材多问连选题 `sub_questions[]`、公式块、配图清单、`question_uid`、`stem_hash`）
-- [ ] PDF 解析器（文本提取 + 题号/答案/解析对齐 + 题图/导图 WebP 无水印裁切）
-- [ ] 自动查重与完整性校验报告（缺失答案/选项数异常/疑似重复题自动标记为 `draft` 待校对）
-- [ ] 分章 Gzip 静态包构建器（输出至 `data/processed/packs/` 并计算 `sha256`）
+- [x] `etl/` Python 工程初始化（`pyproject.toml`、`.env.example`、只读读取 `RAW_DATA_DIR`）
+- [x] 题库 Canonical JSON Schema（兼容单选题、一材多问连选题 `sub_questions[]`、公式块、配图清单、`question_uid`、`stem_hash`）
+- [x] PDF 解析器（文本提取 + 题号/答案/解析对齐 + 题图/导图 WebP 无水印裁切）
+- [x] 自动查重与完整性校验报告（缺失答案/选项数异常/疑似重复题自动标记为 `draft` 待校对）
+- [x] 分章 Gzip 静态包构建器（输出至 `data/processed/packs/` 并计算 `sha256`）
 
 ### 验收标准
-- [ ] 成功解析并输出 `ch04`（数据库）、`ch10`（软件工程）标准 JSON 包及 `vocab`（第 15 章专业英语词表），零改动只读源目录
-- [ ] 抽检 `ch04` 的「一材多问连选题」与公式选项结构 100% 完整，每题具备稳定 `question_uid` 与归一化 `stem_hash`
-- [ ] 单元测试覆盖 `question_uid` 稳定性、归一化去重逻辑与一材多问解析，全部通过
+- [x] 成功解析并输出 `ch04`（数据库）、`ch10`（软件工程）标准 JSON 包及 `vocab`（第 15 章专业英语词表），零改动只读源目录
+- [x] 抽检 `ch04` 的「一材多问连选题」与公式选项结构 100% 完整，每题具备稳定 `question_uid` 与归一化 `stem_hash`
+- [x] 单元测试覆盖 `question_uid` 稳定性、归一化去重逻辑与一材多问解析，全部通过
 
 ---
 

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "softexam-etl"
+version = "0.1.0"
+description = "PDF-to-JSON ETL, deduplication, Vision OCR, and static pack pipeline for softexam-pass."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "pydantic>=2.7.0",
+    "pymupdf>=1.24.0",
+    "pillow>=10.3.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+]
+
+[project.scripts]
+softexam-etl = "softexam_etl.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/softexam_etl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
